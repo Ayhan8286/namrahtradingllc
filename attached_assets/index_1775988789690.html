@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Namarah Trading LLC | Machinery Sourcing in Dubai & Saudi Arabia</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+               colors: {
+                "on-background": "#ececec",
+                "primary-container": "#2c2c2c",
+                "surface-container-lowest": "#050505",
+                "surface-container-high": "#1a1a1a",
+                "secondary-container": "#d4af37",
+                "on-secondary-fixed": "#0a0a0a",
+                "secondary-fixed-dim": "#b8860b",
+                "on-primary-fixed-variant": "#d4af37",
+                "inverse-on-surface": "#0a0a0a",
+                "secondary-fixed": "#ffd700",
+                "on-tertiary": "#000000",
+                "surface-container-highest": "#222222",
+                "on-error-container": "#ffdad6",
+                "on-secondary-fixed-variant": "#d4af37",
+                "outline": "#4a4a4a",
+                "on-tertiary-fixed-variant": "#ffd700",
+                "on-primary-container": "#d4af37",
+                "on-surface": "#f5f5f5",
+                "on-secondary-container": "#0a0a0a",
+                "tertiary": "#d4af37",
+                "on-surface-variant": "#a0a0a0",
+                "outline-variant": "#333333",
+                "surface-variant": "#121212",
+                "surface-container-low": "#0a0a0a",
+                "inverse-surface": "#f5f5f5",
+                "secondary": "#d4af37",
+                "on-primary-fixed": "#000000",
+                "tertiary-fixed-dim": "#ffd700",
+                "primary": "#d4af37",
+                "surface-bright": "#1a1a1a",
+                "on-error": "#ffffff",
+                "primary-fixed": "#ffd700",
+                "on-secondary": "#ffffff",
+                "surface-tint": "#d4af37",
+                "tertiary-fixed": "#ffd700",
+                "inverse-primary": "#0a0a0a",
+                "surface-dim": "#0a0a0a",
+                "tertiary-container": "#1a1a1a",
+                "surface": "#0a0a0a",
+                "surface-container": "#0f0f0f",
+                "error": "#ff5449",
+                "on-primary": "#000000",
+                "on-tertiary-container": "#ffd700",
+                "primary-fixed-dim": "#b8860b",
+                "background": "#050505",
+                "error-container": "#93000a",
+                "on-tertiary-fixed": "#000000"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Work Sans"],
+                "label": ["Work Sans"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(24px);
+        }
+        .organic-radius {
+            border-top-left-radius: 0;
+        }
+
+        /* Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-hero-text {
+            animation: fadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .animate-hero-img {
+            animation: fadeInScale 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.3s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.5s; opacity: 0; }
+        .stagger-4 { animation-delay: 0.7s; opacity: 0; }
+
+        /* Floating Blobs Animation */
+        @keyframes float-blob {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .animate-blob {
+            animation: float-blob 20s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+            filter: blur(60px);
+        }
+
+        /* Parallax Container */
+        .parallax-bg {
+            will-change: transform;
+            transition: transform 0.1s linear;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden relative">
+<!-- Background Organic Shapes (Floating Blobs) -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full animate-blob"></div>
+<div class="absolute top-[20%] right-[-5%] w-[35%] h-[35%] bg-secondary-container/10 rounded-full animate-blob" style="animation-delay: -5s; animation-duration: 25s;"></div>
+<div class="absolute bottom-[10%] left-[10%] w-[30%] h-[30%] bg-tertiary-fixed/10 rounded-full animate-blob" style="animation-delay: -10s; animation-duration: 22s;"></div>
+<div class="absolute bottom-[-5%] right-[20%] w-[45%] h-[45%] bg-primary-fixed-dim/5 rounded-full animate-blob" style="animation-delay: -15s; animation-duration: 28s;"></div>
+</div>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/971501234567?text=Hi, I would like to inquire about your machinery inventory." target="_blank" class="fixed bottom-8 right-8 z-[100] bg-primary text-on-primary w-16 h-16 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:scale-110 active:scale-95 transition-all duration-300 group">
+    <span class="material-symbols-outlined text-4xl">whatsapp</span>
+    <span class="absolute right-20 bg-surface-container border border-outline-variant px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-widest text-on-surface whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Chat with Expertise</span>
+</a>
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm transition-all duration-300">
+<div class="flex justify-between items-center h-20 px-8 max-w-7xl mx-auto">
+<a class="text-2xl font-extrabold text-primary tracking-tighter font-headline hover:opacity-80 transition-opacity duration-300" href="#">Namarah Trading LLC</a>
+<div class="hidden md:flex items-center space-x-6 font-headline font-bold tracking-tight">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-sm" href="#inventory">Inventory</a>
+<div class="h-4 w-px bg-outline-variant"></div>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-sm" href="#bikes">Bikes</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-sm" href="#cars">Cars &amp; SUVs</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-sm" href="#trucks">Pickups</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-sm" href="#construction">Machinery</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-headline font-bold text-sm hover:scale-105 active:scale-95 hover:bg-primary-container hover:shadow-lg duration-300 transition-all">
+                Get a Quote
+            </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen min-h-[700px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover animate-hero-img parallax-bg" data-alt="Namarah Trading LLC logistics hub with delivery bikes, cars, and heavy machinery under a Dubai sunset" data-speed="0.2" src="assets/hero.png"/>
+<div class="absolute inset-0 bg-gradient-to-r from-on-surface/60 via-on-surface/20 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-8 w-full">
+<div class="max-w-3xl">
+<span class="inline-block border-l-2 border-primary pl-4 text-primary font-label font-bold tracking-widest text-sm mb-6 uppercase animate-hero-text stagger-1">Dubai &amp; Saudi Arabia | Official Machinery Trading</span>
+<h1 class="text-on-surface font-headline font-extrabold text-5xl md:text-8xl leading-[1] tracking-tighter mb-8 animate-hero-text stagger-2">
+                EXECUTIVE <br/><span class="text-primary italic">MACHINERY</span> TRADING
+            </h1>
+<p class="text-on-surface-variant text-lg md:text-xl font-body mb-12 leading-relaxed max-w-xl animate-hero-text stagger-3">
+                Precision sourcing for the GCC industrial landscape. From Keeta delivery bikes to heavy logistics trailers. Rentals and rate details are shared directly on WhatsApp.
+            </p>
+<div class="flex flex-col sm:flex-row gap-6 animate-hero-text stagger-4">
+<a class="bg-primary text-on-primary px-10 py-5 rounded-sm font-headline font-bold text-lg flex items-center justify-center gap-3 hover:bg-secondary-fixed hover:scale-[1.02] transition-all duration-500 shadow-[0_0_30px_rgba(212,175,55,0.2)]" href="#inventory">
+                    Explore Inventory
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a class="bg-transparent border border-outline text-on-surface px-10 py-5 rounded-sm font-headline font-bold text-lg hover:bg-on-surface/5 transition-all duration-500" href="#contact">
+                    WhatsApp Inquiry
+                </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Machinery Sectors (6 Pillars) -->
+<section class="py-28 px-8 bg-surface relative z-10 border-b border-white/5" id="services">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-8 reveal">
+<div class="max-w-2xl relative">
+<h2 class="text-on-surface font-headline font-extrabold text-5xl md:text-6xl tracking-tighter mb-8 italic uppercase tracking-widest opacity-20 absolute -top-12 left-0 select-none">Sectors</h2>
+<h2 class="text-on-surface font-headline font-extrabold text-4xl md:text-5xl tracking-tighter mb-6 relative">Our Machinery <span class="text-primary">Sectors</span></h2>
+<p class="text-on-surface-variant text-lg">Leading the Middle Eastern market with a focused portfolio of vehicles and heavy-duty equipment.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Keeta Bikes -->
+<div class="group reveal bg-surface-container p-10 rounded-sm border border-outline-variant/30 hover:border-primary/50 transition-all duration-500 relative overflow-hidden" id="bikes">
+<div class="absolute -right-10 -top-10 text-9xl font-black text-white/5 group-hover:text-primary/5 transition-colors">01</div>
+<h3 class="font-headline font-bold text-2xl mb-4 text-on-surface group-hover:text-primary transition-colors">Keeta Bikes</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed">Only Keeta urban delivery bikes are offered. Fleet rentals and leasing details are provided on WhatsApp.</p>
+<div class="h-1.5 w-12 bg-primary mb-8 group-hover:w-full transition-all duration-500"></div>
+<a class="text-primary font-bold text-sm tracking-widest uppercase flex items-center gap-2" href="#inventory" onclick="setFilter('Bikes')">Browse Brands <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+</div>
+<!-- Passenger Cars -->
+<div class="group reveal bg-surface-container p-10 rounded-sm border border-outline-variant/30 hover:border-primary/50 transition-all duration-500 relative overflow-hidden" id="cars">
+<div class="absolute -right-10 -top-10 text-9xl font-black text-white/5 group-hover:text-primary/5 transition-colors">02</div>
+<h3 class="font-headline font-bold text-2xl mb-4 text-on-surface group-hover:text-primary transition-colors">Passenger Cars</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed">High-reliability daily transit sedans. Standard and GCC specs only.</p>
+<div class="h-1.5 w-12 bg-primary mb-8 group-hover:w-full transition-all duration-500"></div>
+<a class="text-primary font-bold text-sm tracking-widest uppercase flex items-center gap-2" href="#inventory" onclick="setFilter('Cars')">Browse Brands <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+</div>
+<!-- SUVs -->
+<div class="group reveal bg-surface-container p-10 rounded-sm border border-outline-variant/30 hover:border-primary/50 transition-all duration-500 relative overflow-hidden">
+<div class="absolute -right-10 -top-10 text-9xl font-black text-white/5 group-hover:text-primary/5 transition-colors">03</div>
+<h3 class="font-headline font-bold text-2xl mb-4 text-on-surface group-hover:text-primary transition-colors">Regional SUVs</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed">Versatile utility vehicles built for the desert and the city. Luxury meets practical gear.</p>
+<div class="h-1.5 w-12 bg-primary mb-8 group-hover:w-full transition-all duration-500"></div>
+<a class="text-primary font-bold text-sm tracking-widest uppercase flex items-center gap-2" href="#inventory" onclick="setFilter('SUVs')">Browse Brands <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+</div>
+<!-- Light Trucks -->
+<div class="group reveal bg-surface-container p-10 rounded-sm border border-outline-variant/30 hover:border-primary/50 transition-all duration-500 relative overflow-hidden" id="trucks">
+<div class="absolute -right-10 -top-10 text-9xl font-black text-white/5 group-hover:text-primary/5 transition-colors">04</div>
+<h3 class="font-headline font-bold text-2xl mb-4 text-on-surface group-hover:text-primary transition-colors">Light Pickups</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed">Durable light pickups and work vehicles for regional enterprise and logistics.</p>
+<div class="h-1.5 w-12 bg-primary mb-8 group-hover:w-full transition-all duration-500"></div>
+<a class="text-primary font-bold text-sm tracking-widest uppercase flex items-center gap-2" href="#inventory" onclick="setFilter('Pickups')">Browse Brands <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+</div>
+<!-- Heavy Trucks -->
+<div class="group reveal bg-surface-container p-10 rounded-sm border border-outline-variant/30 hover:border-primary/50 transition-all duration-500 relative overflow-hidden">
+<div class="absolute -right-10 -top-10 text-9xl font-black text-white/5 group-hover:text-primary/5 transition-colors">05</div>
+<h3 class="font-headline font-bold text-2xl mb-4 text-on-surface group-hover:text-primary transition-colors">Heavy Trailers</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed">Heavy-duty trailers and tractor units for long-haul national transportation.</p>
+<div class="h-1.5 w-12 bg-primary mb-8 group-hover:w-full transition-all duration-500"></div>
+<a class="text-primary font-bold text-sm tracking-widest uppercase flex items-center gap-2" href="#inventory" onclick="setFilter('Trailers')">Browse Brands <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+</div>
+<!-- Construction -->
+<div class="group reveal bg-surface-container p-10 rounded-sm border border-outline-variant/30 hover:border-primary/50 transition-all duration-500 relative overflow-hidden" id="construction">
+<div class="absolute -right-10 -top-10 text-9xl font-black text-white/5 group-hover:text-primary/5 transition-colors">06</div>
+<h3 class="font-headline font-bold text-2xl mb-4 text-on-surface group-hover:text-primary transition-colors">Heavy Machinery</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed">Civil construction machinery. Excavators, graders, and loaders for major infrastructure.</p>
+<div class="h-1.5 w-12 bg-primary mb-8 group-hover:w-full transition-all duration-500"></div>
+<a class="text-primary font-bold text-sm tracking-widest uppercase flex items-center gap-2" href="#inventory" onclick="setFilter('Heavy Machinery')">Browse Brands <span class="material-symbols-outlined text-sm">arrow_outward</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Live Inventory Section -->
+<section class="py-28 px-8 bg-surface-container-low relative z-10" id="inventory">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-16 gap-8 reveal">
+<div>
+<h2 class="text-on-surface font-headline font-extrabold text-4xl mb-4 uppercase tracking-tighter">Brand <span class="text-primary">Catalog</span></h2>
+<p class="text-on-surface-variant">Selected brand stock available for sourcing. All rental, rate and availability details are shared via WhatsApp.</p>
+</div>
+</div>
+
+<!-- Inventory Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="inventoryGrid">
+<!-- Dynamic cards -->
+<div class="col-span-full py-20 text-center opacity-30">
+<p class="font-headline font-bold text-xl uppercase tracking-widest">Hydrating Catalog...</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Process Section -->
+<section class="py-28 bg-surface-container-low relative z-10 overflow-hidden" id="process">
+<div class="max-w-7xl mx-auto px-8 relative">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative reveal">
+<div class="bg-surface-container-highest/80 backdrop-blur-sm rounded-xl p-12 relative z-10 shadow-lg">
+<h2 class="text-primary font-headline font-extrabold text-4xl mb-12 tracking-tight">The Sourcing Journey</h2>
+<div class="space-y-12">
+<div class="flex gap-6 group">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold shrink-0 transition-transform duration-300 group-hover:scale-110">1</div>
+<div>
+<h4 class="text-xl font-headline font-bold mb-2">Global Sourcing</h4>
+<p class="text-on-surface-variant">We tap into our elite global network to find assets that meet your exact specifications.</p>
+</div>
+</div>
+<div class="flex gap-6 group">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold shrink-0 transition-transform duration-300 group-hover:scale-110">2</div>
+<div>
+<h4 class="text-xl font-headline font-bold mb-2">Rigorous Inspection</h4>
+<p class="text-on-surface-variant">Every vehicle undergoes a multi-point technical audit before purchase approval.</p>
+</div>
+</div>
+<div class="flex gap-6 group">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold shrink-0 transition-transform duration-300 group-hover:scale-110">3</div>
+<div>
+<h4 class="text-xl font-headline font-bold mb-2">Seamless Logistics</h4>
+<p class="text-on-surface-variant">White-glove delivery across the GCC, handling all customs and documentation.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute -top-6 -left-6 w-32 h-32 bg-secondary-container/20 rounded-full blur-3xl animate-pulse"></div>
+<div class="absolute -bottom-6 -right-6 w-48 h-48 bg-primary-fixed-dim/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+</div>
+<div class="order-first lg:order-last reveal" style="transition-delay: 200ms;">
+<div class="relative overflow-hidden rounded-xl shadow-2xl group">
+<img class="w-full aspect-square object-cover transition-transform duration-[2s] group-hover:scale-110 parallax-bg" data-alt="aerial view of a logistics port with shipping containers and vehicle transport trucks in a clean organized arrangement" data-speed="0.1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwIYaSjcst5fr7G-k1XTM-Y-JE3IsPI7tYqkGOW6oRVwzhY-7hInbokCSwlgO3SfROMiI6SsAIk-54_hnjG-XFtMSJBS2zO6AjynQ3lOV0IAz1hsGCD0vQeXY4yd4tZ35WDph6RTKos0klolx-tDxpJu4VQjl8kzdXRYFF6OU68KsTiNivHkbz-L626AEk10j0wOYk0BhtD-rVEb-n5lCl7Qc6STOYbKEMFttOEMgy9Hbhb6xK0KOE05MoKedHJQkJQRDSNgIje59l"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us - Bento Grid Style -->
+<section class="py-28 px-8 bg-surface relative z-10 border-t border-white/5">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-center text-on-surface font-headline font-extrabold text-4xl mb-20 tracking-tighter uppercase italic">The Namarah <span class="text-primary">Advantage</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6 h-auto md:min-h-[600px]">
+<div class="md:col-span-2 bg-surface-container rounded-sm p-12 flex flex-col justify-end relative overflow-hidden group reveal">
+<div class="absolute inset-0 opacity-20 transition-transform duration-[3s] group-hover:scale-110 pointer-events-none">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_EpPIKOz0zJSCaGTyym3-tHa13Kq6iq9ItyJNAIU25uEr3MVLoeuM1MlkrD6z1GmwzbMmQg0f9m7Afkv8f_9TxQL3VdVOnPuNeZq0NvInLfTiHD2nTwu4BFfqAABpQzumbjfeGUl3m4eg8TqwPzPoDAcq2JucHSKwrztenLplNyvdDE07vJbgwh8iqDUMegzSKNIV8NODJZbyXF9HP3haagdw-qFxNNAt91CWMnuF1Y9rHYwvVOYEU9-wTGRH4GOD9wWbvHfIJG27"/>
+</div>
+<div class="relative z-10">
+<span class="text-primary font-bold text-6xl mb-6 block">01</span>
+<h3 class="text-3xl font-headline font-bold mb-4 text-on-surface uppercase tracking-tight">Direct GCC Logistics</h3>
+<p class="text-on-surface-variant max-w-md">Seamless cross-border sourcing and transportation between Dubai and Saudi Arabia hub points.</p>
+</div>
+</div>
+<div class="bg-primary text-on-primary rounded-sm p-10 flex flex-col justify-end group reveal">
+<span class="material-symbols-outlined text-4xl mb-6">verified</span>
+<h3 class="text-2xl font-headline font-bold mb-4 uppercase tracking-tight">Vetted Quality</h3>
+<p class="opacity-80 text-sm leading-relaxed">Every piece of machinery undergoes a professional technical audit before listing.</p>
+</div>
+<div class="bg-surface-container rounded-sm p-10 flex flex-col justify-end group reveal border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">whatsapp</span>
+<h3 class="text-2xl font-headline font-bold mb-4 uppercase tracking-tight">Instant Support</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Direct line to our sourcing experts via WhatsApp for all rental, rate, and detail inquiries. No prices are displayed on-site.</p>
+</div>
+<div class="md:col-span-2 bg-surface-variant rounded-sm p-10 flex flex-col md:flex-row items-center gap-12 group reveal">
+<div class="md:w-1/2">
+<h3 class="text-2xl font-headline font-bold mb-4 uppercase tracking-tight">Executive Sourcing</h3>
+<p class="text-on-surface-variant text-sm">Specialized procurement for construction fleets and logistics enterprises across the UAE & KSA.</p>
+</div>
+<div class="md:w-1/2 w-full h-32 rounded-sm border border-outline-variant/50 flex items-center justify-center bg-surface-container-low transition-colors duration-500 group-hover:bg-surface-container">
+<span class="text-xs font-bold text-primary uppercase tracking-[0.2em] animate-pulse">Live Connectivity</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-28 bg-surface-container relative z-10" id="contact">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col lg:flex-row gap-20 bg-surface-bright rounded-xl shadow-xl overflow-hidden reveal">
+<div class="lg:w-1/2 p-12 md:p-20 bg-primary text-on-primary">
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold mb-8 leading-tight">Begin Your Sourcing Journey</h2>
+<p class="text-primary-fixed opacity-90 mb-12 text-lg">Whether you're looking for an industrial fleet or a custom collector's piece, our team is ready to assist.</p>
+<div class="space-y-8">
+<div class="flex items-center gap-6 group">
+<span class="material-symbols-outlined text-primary-fixed transition-transform duration-300 group-hover:-translate-y-1">location_on</span>
+<div>
+<p class="font-bold">Dubai Operations</p>
+<p class="text-primary-fixed text-sm">Business Bay Hub, Dubai, UAE</p>
+</div>
+</div>
+<div class="flex items-center gap-6 group">
+<span class="material-symbols-outlined text-primary-fixed transition-transform duration-300 group-hover:-translate-y-1">location_on</span>
+<div>
+<p class="font-bold">Saudi Arabia Hub</p>
+<p class="text-primary-fixed text-sm">Olaya District, Riyadh, KSA</p>
+</div>
+</div>
+<div class="flex items-center gap-6 group">
+<span class="material-symbols-outlined text-primary-fixed transition-transform duration-300 group-hover:-translate-y-1">mail</span>
+<div>
+<p class="font-bold">Email Us</p>
+<p class="text-primary-fixed text-sm">sales@namarahtrading.com</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 p-12 md:p-20 bg-surface-container border-l border-white/5">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="text-xs font-bold text-primary uppercase tracking-widest">Full Name</label>
+<input class="w-full bg-surface-container-high border border-outline-variant/30 rounded-sm h-14 px-4 focus:ring-1 focus:ring-primary text-on-surface transition-all" type="text"/>
+</div>
+<div class="space-y-4">
+<label class="text-xs font-bold text-primary uppercase tracking-widest">Company (Optional)</label>
+<input class="w-full bg-surface-container-high border border-outline-variant/30 rounded-sm h-14 px-4 focus:ring-1 focus:ring-primary text-on-surface transition-all" type="text"/>
+</div>
+</div>
+<div class="space-y-4">
+<label class="text-xs font-bold text-primary uppercase tracking-widest">Inquiry Type</label>
+<select class="w-full bg-surface-container-high border border-outline-variant/30 rounded-sm h-14 px-4 focus:ring-1 focus:ring-primary text-on-surface transition-all">
+<option>Fleet Procurement</option>
+<option>Heavy Machinery Sourcing</option>
+<option>Trailer & Logistics Logistics</option>
+<option>Keeta Bike Fleet</option>
+<option>Custom Evaluation</option>
+</select>
+</div>
+<div class="space-y-4">
+<label class="text-xs font-bold text-primary uppercase tracking-widest">Requirements Details</label>
+<textarea class="w-full bg-surface-container-high border border-outline-variant/30 rounded-sm p-4 focus:ring-1 focus:ring-primary text-on-surface transition-all" placeholder="Enter specifications, brands, or quantities..." rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-5 rounded-sm font-headline font-bold text-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300 transform active:scale-[0.98] uppercase tracking-widest">
+                        Initiate Consultation
+                    </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low py-16 px-8 reveal relative z-10">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-12 mb-16">
+<a class="text-3xl font-extrabold text-primary tracking-tighter font-headline hover:opacity-80 transition-opacity" href="#">Namarah Trading LLC</a>
+<div class="flex flex-wrap justify-center gap-10 font-label text-sm tracking-wide font-medium">
+<a class="text-on-surface-variant/80 hover:text-primary transition-all duration-300 hover:underline decoration-primary decoration-2 underline-offset-4" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant/80 hover:text-primary transition-all duration-300 hover:underline decoration-primary decoration-2 underline-offset-4" href="#">Terms of Service</a>
+<a class="text-on-surface-variant/80 hover:text-primary transition-all duration-300 hover:underline decoration-primary decoration-2 underline-offset-4" href="#">Machinery Guide</a>
+<a class="text-on-surface-variant/80 hover:text-primary transition-all duration-300 hover:underline decoration-primary decoration-2 underline-offset-4" href="#">Contact Us</a>
+</div>
+</div>
+<div class="h-px bg-outline-variant/20 mb-8"></div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-on-surface-variant/60 font-label text-xs">© 2024 Namarah Trading LLC. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all duration-300 hover:scale-110" href="#">
+<span class="material-symbols-outlined text-xl">language</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all duration-300 hover:scale-110" href="#">
+<span class="material-symbols-outlined text-xl">hub</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+    // Inventory Loading & Rendering Logic (Brand-Centric)
+    let inventoryData = [
+        {
+            "id": "brand-001",
+            "category": "Bikes",
+            "brand": "Keeta",
+            "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=800",
+            "description": "The region's preferred choice for high-performance delivery fleets."
+        },
+        {
+            "id": "brand-002",
+            "category": "Cars",
+            "brand": "Toyota",
+            "image": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&q=80&w=800",
+            "description": "Sourcing and supply of GCC-spec passenger sedans."
+        },
+        {
+            "id": "brand-003",
+            "category": "Cars",
+            "brand": "Mercedes-Benz",
+            "image": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&q=80&w=800",
+            "description": "Premium German engineering for the corporate and executive market."
+        },
+        {
+            "id": "brand-004",
+            "category": "SUVs",
+            "brand": "Nissan",
+            "image": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bd?auto=format&fit=crop&q=80&w=800",
+            "description": "Essential regional utility and all-terrain family SUVs."
+        },
+        {
+            "id": "brand-005",
+            "category": "Pickups",
+            "brand": "Toyota",
+            "image": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&q=80&w=800",
+            "description": "Light pickup brands for regional enterprise and last-mile logistics."
+        },
+        {
+            "id": "brand-006",
+            "category": "Trailers",
+            "brand": "Mercedes-Benz",
+            "image": "https://images.unsplash.com/photo-1586191582056-96fcfda9f38c?auto=format&fit=crop&q=80&w=800",
+            "description": "Source heavy trailer brands for long-haul logistics."
+        },
+        {
+            "id": "brand-007",
+            "category": "Trailers",
+            "brand": "Volvo",
+            "image": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=800",
+            "description": "Global trailer brands for safe and efficient heavy transportation."
+        },
+        {
+            "id": "brand-008",
+            "category": "Heavy Machinery",
+            "brand": "Caterpillar",
+            "image": "https://images.unsplash.com/photo-1581094288338-2314dddb7ecb?auto=format&fit=crop&q=80&w=800",
+            "description": "Critical earthmoving and civil construction heavy equipment."
+        },
+        {
+            "id": "brand-009",
+            "category": "Heavy Machinery",
+            "brand": "Komatsu",
+            "image": "https://images.unsplash.com/photo-1579412691522-38686fd89f81?auto=format&fit=crop&q=80&w=800",
+            "description": "Specialized industrial machinery for major infrastructure project."
+        }
+    ];
+
+    async function loadInventory() {
+        try {
+            const response = await fetch('inventory.json');
+            if (response.ok) {
+                const freshData = await response.json();
+                if (freshData && freshData.length > 0) inventoryData = freshData;
+            }
+            renderInventory(inventoryData);
+        } catch (error) {
+            console.warn('Using embedded fallback data.');
+            renderInventory(inventoryData);
+        }
+    }
+
+    function renderInventory(items) {
+        const grid = document.getElementById('inventoryGrid');
+        if (items.length === 0) {
+            grid.innerHTML = `
+                <div class="col-span-full py-20 text-center opacity-70">
+                    <span class="material-symbols-outlined text-6xl mb-4">search_off</span>
+                    <p class="text-xl font-headline font-bold uppercase">No matching Brand found</p>
+                    <p>Contact us for custom sourcing of unique brands.</p>
+                </div>
+            `;
+            return;
+        }
+
+        grid.innerHTML = items.map(item => `
+            <div class="bg-surface-container rounded-sm overflow-hidden reveal active border border-outline-variant/30 hover:border-primary/50 transition-all duration-500 group flex flex-col">
+                <div class="relative h-72 overflow-hidden bg-black">
+                    <img src="${item.image}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 opacity-70" alt="${item.brand}">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-6 left-8">
+                        <div class="bg-primary text-on-primary px-3 py-1 rounded-sm text-[10px] font-black uppercase tracking-widest inline-block mb-2">
+                            ${item.category}
+                        </div>
+                        <h3 class="text-4xl font-headline font-extrabold text-on-surface uppercase tracking-tighter leading-none">${item.brand}</h3>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow bg-gradient-to-br from-surface-container to-surface-variant">
+                    <p class="text-sm text-on-surface-variant leading-relaxed mb-10 font-medium">
+                        ${item.description}
+                    </p>
+                    <a href="https://wa.me/971501234567?text=Hi, I am interested in sourcing ${item.brand} from the ${item.category} category. Please share rental and rate details." target="_blank" class="w-full bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-on-primary py-4 rounded-sm text-xs font-black uppercase tracking-widest transition-all duration-500 flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                        Inquire via WhatsApp
+                        <span class="material-symbols-outlined text-sm">whatsapp</span>
+                    </a>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function setFilter(cat) {
+        const inventorySection = document.getElementById('inventory');
+        inventorySection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Intersection Observer for Scroll Animations
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                // Once element is revealed, we can stop observing it
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Initialise reveals and parallax
+    document.addEventListener('DOMContentLoaded', () => {
+        loadInventory(); // Load data on start
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(el => revealObserver.observe(el));
+        
+        const parallaxBgs = document.querySelectorAll('.parallax-bg');
+        
+        // Sticky Header Change on Scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            
+            // Header transition
+            if (scrollPos > 100) {
+                nav.classList.add('h-16', 'shadow-md');
+                nav.querySelector('.max-w-7xl').classList.remove('h-20');
+                nav.querySelector('.max-w-7xl').classList.add('h-16');
+            } else {
+                nav.classList.remove('h-16', 'shadow-md');
+                nav.querySelector('.max-w-7xl').classList.remove('h-16');
+                nav.querySelector('.max-w-7xl').classList.add('h-20');
+            }
+
+            // Parallax effect logic
+            parallaxBgs.forEach(bg => {
+                const speed = bg.getAttribute('data-speed') || 0.1;
+                const rect = bg.parentElement.getBoundingClientRect();
+                const offsetTop = window.pageYOffset + rect.top;
+                const visibleHeight = window.innerHeight;
+                
+                // Only animate if element is in or near viewport
+                if (scrollPos + visibleHeight > offsetTop && scrollPos < offsetTop + rect.height) {
+                    const yPos = (scrollPos - offsetTop) * speed;
+                    bg.style.transform = `translateY(${yPos}px)`;
+                }
+            });
+        });
+    });
+</script>
+</body></html>
