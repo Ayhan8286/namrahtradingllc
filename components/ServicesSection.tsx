@@ -106,13 +106,12 @@ export const ServicesSection = ({ onFilterSelect }: { onFilterSelect: (cat: stri
               <p className="text-foreground/50 text-[10px] md:text-sm leading-relaxed mb-6 md:mb-10 hidden md:block">
                 {service.desc}
               </p>
-              <a 
-                href="#inventory"
-                data-browse-filter={service.filter}
-                className="browse-link inline-flex items-center gap-1 md:gap-2 text-gold text-[8px] md:text-xs font-black uppercase tracking-widest group/link"
+              <button 
+                onClick={() => onFilterSelect(service.filter)}
+                className="inline-flex items-center gap-1 md:gap-2 text-gold text-[8px] md:text-xs font-black uppercase tracking-widest group/link cursor-pointer"
               >
                 Browse <ArrowRight size={10} className="md:w-3.5 md:h-3.5 group-hover/link:translate-x-2 transition-transform" />
-              </a>
+              </button>
             </motion.div>
           ))}
         </div>

@@ -2,10 +2,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { MessageCircle } from "lucide-react";
 
 // ── Modular Components ──
-import { GlassNavbar } from "@/components/GlassNavbar";
 import { HeroSection } from "@/components/HeroSection";
 import { StatCard } from "@/components/StatCard";
 import { ServicesSection } from "@/components/ServicesSection";
@@ -14,34 +12,20 @@ import { ProcessSection } from "@/components/ProcessSection";
 import { LeadershipSection } from "@/components/LeadershipSection";
 import { CredentialsSection } from "@/components/CredentialsSection";
 import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
 
 export default function Home() {
-  const [inquiryText, setInquiryText] = React.useState("");
+  const [activeFilter, setActiveFilter] = React.useState("All");
 
   const handleFilterSelect = (cat: string) => {
-    // Native framework-independent filtering fallback
-    setTimeout(() => {
-      const btn = document.querySelector(`.inventory-filter-btn[data-filter="${cat}"]`) as HTMLButtonElement;
-      if (btn) btn.click();
-    }, 100);
+    setActiveFilter(cat);
     const element = document.getElementById("inventory");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
-  const handleInquire = (itemName: string, category: string) => {
-    setInquiryText(`Interested in: ${itemName} (${category}) - Please provide details on pricing and timeline.`);
-    const element = document.getElementById("contact");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <main className="min-h-screen bg-background">
-      <GlassNavbar />
+    <main className="bg-background">
       <HeroSection />
       
       {/* Stats Bar */}
@@ -56,7 +40,7 @@ export default function Home() {
 
       <ServicesSection onFilterSelect={handleFilterSelect} />
       
-      <InventorySection />
+      <InventorySection activeFilter={activeFilter} setActiveFilter={setActiveFilter} />
 
       {/* Parallax Content Divider */}
       <section className="py-10 md:py-40 relative">
@@ -64,6 +48,7 @@ export default function Home() {
           <motion.h2 
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
             className="font-display font-extrabold text-3xl md:text-7xl mb-12"
           >
             Sourced for <br /> <span className="text-gold-gradient">The Infinite Road</span>
@@ -78,23 +63,7 @@ export default function Home() {
       
       <CredentialsSection />
       
-      <ContactSection 
-        inquiryValue={inquiryText} 
-        setInquiryValue={setInquiryText} 
-      />
-      
-      <Footer />
-
-      {/* Persistent WhatsApp Trigger */}
-      <motion.a 
-        href="https://wa.me/966503022438"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        whileHover={{ scale: 1.1 }}
-        className="fixed bottom-10 right-10 z-[200] w-16 h-16 bg-gold rounded-full shadow-[0_0_30px_rgba(201,168,76,0.3)] flex items-center justify-center text-background"
-      >
-        <MessageCircle size={28} />
-      </motion.a>
+      <ContactSection />
     </main>
   );
 }

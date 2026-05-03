@@ -41,12 +41,14 @@ yarn-error.log*
 next-env.d.ts
 
 # User documents and sensitive data
-docs/
-D:/namrah trading llc/docs/
+legal-documents/
+D:/namrah trading llc/legal-documents/
 *.pdf
 *.jpeg
 *.jpg
 !assets/*.jpg
 !assets/*.jpeg
+!public/**/*.jpg
+!public/**/*.jpeg
 UPLOAD_THESE_TO_HOSTINGER/
 Namrah_Trading_LLC_Hostinger.zip

@@ -3,15 +3,10 @@
 import React from "react";
 import { Mail, MessageCircle, Package, ShieldCheck } from "lucide-react";
 
-export const ContactSection = ({ 
-  inquiryValue, 
-  setInquiryValue 
-}: { 
-  inquiryValue: string; 
-  setInquiryValue: (val: string) => void;
-}) => {
+export const ContactSection = () => {
   const [fullName, setFullName] = React.useState("");
   const [company, setCompany] = React.useState("");
+  const [inquiryValue, setInquiryValue] = React.useState("");
 
   const handleInitiateSourcing = (e: React.FormEvent) => {
     e.preventDefault();

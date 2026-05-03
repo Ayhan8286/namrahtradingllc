@@ -64,31 +64,23 @@ export const HeroSection = () => {
           className="max-w-4xl"
         >
           <motion.p variants={itemVariants} className="font-display font-semibold text-gold tracking-[0.2em] text-xs uppercase mb-6">
-            RIYADH, SAUDI ARABIA • OFFICIAL TRADING LLC
+            RIYADH, SAUDI ARABIA • SAR 30M CAPITAL
           </motion.p>
           <motion.h1 variants={itemVariants} className="font-display font-extrabold text-[28px] sm:text-6xl md:text-[90px] leading-[1.1] md:leading-[0.9] tracking-tight md:tracking-tighter mb-4 md:mb-8 uppercase">
-            Global <br />
-            <span className="text-gold-gradient">Trading & Fleet</span> <br />
-            Solutions
+            Integrated <br />
+            <span className="text-gold-gradient">Fleet & Investment</span> <br />
+            Partner
           </motion.h1>
           <motion.p variants={itemVariants} className="text-foreground/60 text-sm md:text-xl max-w-xl leading-relaxed mb-8 md:mb-12">
-            GCC trading company offering fleet leasing, vehicle and machinery sourcing, and corporate fleet management services to businesses operating in Saudi Arabia and UAE.
+            Saudi Arabia&apos;s vertically integrated partner for fleet leasing, heavy machinery trading, and MISA-licensed foreign investment advisory. Fully licensed across trading, transport, investment, and real estate.
           </motion.p>
           
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-3 md:gap-6">
             <a 
-              href="#inventory"
+              href="/contact"
               className="bg-gold text-background px-6 py-4 md:px-10 md:py-5 rounded-xl font-display font-extrabold text-sm md:text-lg flex items-center justify-center gap-2 hover:bg-gold-light transition-all hover:scale-[1.02] active:scale-95 shadow-[0_0_50px_rgba(201,168,76,0.3)] cursor-pointer"
             >
-              Explore Inventory <ArrowRight size={18} />
-            </a>
-            <a 
-              href="https://wa.me/966503022438"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-surface px-6 py-4 md:px-10 md:py-5 rounded-xl font-display font-extrabold text-sm md:text-lg flex items-center justify-center gap-3 hover:bg-white/5 transition-all cursor-pointer"
-            >
-              <MessageCircle size={20} className="text-gold" /> WhatsApp Inquiry
+              Request a Quote <ArrowRight size={18} />
             </a>
           </motion.div>
         </motion.div>

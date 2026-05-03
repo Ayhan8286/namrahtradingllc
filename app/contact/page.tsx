@@ -1,0 +1,138 @@
+import React from "react";
+import { Metadata } from "next";
+import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck } from "lucide-react";
+import { ContactSection } from "@/components/ContactSection";
+
+export const metadata: Metadata = {
+  title: "Contact Us | Namrah Trading LLC",
+  description: "Get in touch with Namrah Trading LLC. Our Riyadh headquarters is ready to assist with your fleet, trading, and investment requirements.",
+};
+
+export default function ContactPage() {
+  return (
+    <main className="min-h-screen bg-background">
+      {/* Header */}
+      <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center">
+        <div className="max-w-4xl mx-auto">
+          <p className="font-display font-semibold text-gold tracking-widest text-xs uppercase mb-4">Get in Touch</p>
+          <h1 className="font-display font-extrabold text-4xl md:text-7xl mb-8 leading-tight">
+            Connect with Our <br />
+            <span className="text-gold-gradient">Riyadh Headquarters</span>
+          </h1>
+          <p className="text-foreground/60 text-lg md:text-xl leading-relaxed">
+            Our specialized team is available for corporate consultations, fleet procurement strategy, and investment advisory services.
+          </p>
+        </div>
+      </section>
+
+      {/* Contact Grid */}
+      <section className="px-6 pb-20 md:pb-40">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            {/* Address Card */}
+            <div className="glass-surface p-10 rounded-[32px] border border-white/5 relative overflow-hidden group">
+              <MapPin className="text-gold mb-8" size={32} />
+              <h3 className="font-display font-bold text-xl mb-4">Physical Address</h3>
+              <p className="text-foreground/60 text-sm leading-relaxed mb-8">
+                2829 Al Madinah Al Munawarah Road<br />
+                Al Faisaliyah District, Riyadh 12891<br />
+                Kingdom of Saudi Arabia
+              </p>
+              <div className="pt-6 border-t border-white/5">
+                <p className="text-[10px] text-foreground/30 font-black uppercase tracking-widest mb-1">National Address Short Code</p>
+                <p className="text-gold font-mono font-bold">REFA2829</p>
+              </div>
+            </div>
+
+            {/* Direct Communication */}
+            <div className="glass-surface p-10 rounded-[32px] border border-white/5 relative overflow-hidden group">
+              <Phone className="text-gold mb-8" size={32} />
+              <h3 className="font-display font-bold text-xl mb-4">Direct Lines</h3>
+              <div className="space-y-6">
+                <div>
+                  <p className="text-[10px] text-foreground/30 font-black uppercase tracking-widest mb-1">WhatsApp & Mobile</p>
+                  <a href="https://wa.me/966503022438" className="text-white hover:text-gold transition-colors font-display font-bold text-lg">+966 50 302 2438</a>
+                </div>
+                <div>
+                  <p className="text-[10px] text-foreground/30 font-black uppercase tracking-widest mb-1">Executive Email</p>
+                  <a href="mailto:shahzad@namrahtrading.com" className="text-white hover:text-gold transition-colors font-display font-bold text-lg">shahzad@namrahtrading.com</a>
+                </div>
+              </div>
+            </div>
+
+            {/* Business Hours */}
+            <div className="glass-surface p-10 rounded-[32px] border border-white/5 relative overflow-hidden group">
+              <Clock className="text-gold mb-8" size={32} />
+              <h3 className="font-display font-bold text-xl mb-4">Operational Hours</h3>
+              <div className="space-y-4 text-sm text-foreground/60 leading-relaxed">
+                <div className="flex justify-between">
+                  <span>Sunday - Thursday</span>
+                  <span className="text-white font-bold">8 AM - 6 PM</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Friday</span>
+                  <span className="text-gold font-bold">Closed</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Saturday</span>
+                  <span className="text-white font-bold italic text-[10px] uppercase">By Appointment Only</span>
+                </div>
+                <div className="pt-4 text-[10px] italic border-t border-white/5">
+                  Timezone: Riyadh, KSA (GMT+3)
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="px-6 mb-20 md:mb-40">
+        <div className="max-w-7xl mx-auto h-[400px] md:h-[600px] rounded-[40px] overflow-hidden glass-surface border border-white/10 relative">
+          {/* We use an image placeholder for the map to keep it premium and stylized */}
+          <img 
+            src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?q=80&w=2066&auto=format&fit=crop" 
+            alt="Riyadh Location Map" 
+            className="w-full h-full object-cover grayscale opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="text-center p-8 glass-surface rounded-3xl border border-gold/30 shadow-2xl backdrop-blur-md">
+              <MapPin className="text-gold mx-auto mb-4" size={40} />
+              <h4 className="font-display font-bold text-xl mb-2">Al Faisaliyah Headquarters</h4>
+              <p className="text-xs text-foreground/50 mb-6">2829 Al Madinah Al Munawarah Road, Riyadh</p>
+              <a 
+                href="https://www.google.com/maps/dir/?api=1&destination=24.6469,46.7215" // Placeholder coordinates for Al Faisaliyah Riyadh
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-gold text-background px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-gold-light transition-all"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Form Section */}
+      <div className="mb-20">
+        <ContactSection />
+      </div>
+
+      {/* Trust Signal */}
+      <section className="px-6 pb-20">
+        <div className="max-w-3xl mx-auto text-center">
+          <div className="flex justify-center gap-4 mb-6">
+            <ShieldCheck size={24} className="text-gold" />
+            <span className="font-display font-bold text-sm uppercase tracking-widest">Compliant Saudi LLC</span>
+          </div>
+          <p className="text-foreground/40 text-xs leading-relaxed uppercase tracking-widest font-medium">
+            Namrah Trading LLC is a registered Saudi Arabian company. We strictly adhere to the Anti-Concealment Law. No proxy or nominee services are offered. All fleet and investment services are provided through our own licensed entities.
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
