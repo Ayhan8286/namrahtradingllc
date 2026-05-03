@@ -1,6 +1,5 @@
 import React from "react";
 import { Metadata } from "next";
-import { LinkedIn, Quote } from "lucide-react"; // Note: lucide doesn't have LinkedIn, I'll use a generic icon or skip
 
 export const metadata: Metadata = {
   title: "Founder & Leadership | Namrah Trading LLC",

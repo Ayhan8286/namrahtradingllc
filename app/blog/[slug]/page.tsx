@@ -485,19 +485,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             const trimmed = line.trim();
             if (!trimmed) return <div key={idx} className="h-6" />;
             
-            // Clean up AI artifacts on the fly
+            // Refined text cleaning
             const cleanText = trimmed
-              .replace(/^[#\s*>-]+/, '') // Remove markdown prefixes
-              .replace(/\*\*/g, '')      // Remove bolding symbols
-              .replace(/\[\s\]/g, '•'); // Replace checklist boxes with bullets
+              .replace(/^[#\s*>-]+/, '') 
+              .replace(/\*\*/g, '')      
+              .replace(/\[\s\]/g, '•'); 
 
-            // Auto-detect headers (lines that are short and don't end in punctuation, or start with numbers)
+            // Intelligent header detection
             const isHeader = (trimmed.length < 100 && !trimmed.endsWith('.') && !trimmed.endsWith(':')) || 
                            /^\d+\./.test(trimmed) || 
-                           trimmed.startsWith('Phase') || 
-                           trimmed.startsWith('Step') ||
-                           trimmed === "Conclusion" ||
-                           trimmed === "Summary";
+                           ['Conclusion', 'Summary', 'Outlook', 'Verdict'].some(h => trimmed.startsWith(h));
 
             if (isHeader) {
               return (
@@ -507,7 +504,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               );
             }
 
-            // Detect list items (previously starting with - or now just specific keywords)
             const isListItem = trimmed.startsWith('-') || trimmed.startsWith('•') || trimmed.includes(': ');
 
             return (
