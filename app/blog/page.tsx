@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import { BookOpen, Calendar, ArrowRight } from "lucide-react";
+import NextImage from "next/image";
 
 export const metadata: Metadata = {
   title: "Industry Insights | Namrah Trading LLC",
@@ -9,25 +10,84 @@ export const metadata: Metadata = {
 
 const POSTS = [
   {
-    title: "Understanding the Saudi Anti-Concealment Law in 2024",
-    excerpt: "A comprehensive guide for foreign investors on how to operate legally in the Kingdom through MISA-licensed frameworks.",
+    title: "Leasing vs Buying Vehicles for Your Saudi Fleet — A Complete Cost Analysis",
+    excerpt: "Breakdown of CAPEX vs OPEX models for corporate transport in KSA.",
+    date: "May 15, 2024",
+    category: "Fleet",
+    image: "https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "leasing-vs-buying-vehicles-ksa"
+  },
+  {
+    title: "MISA License Types Explained: Which One Do You Need in 2026",
+    excerpt: "Navigating the latest foreign investment categories for business entry.",
+    date: "May 12, 2024",
+    category: "Investment",
+    image: "https://images.pexels.com/photos/4427430/pexels-photo-4427430.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "misa-license-types-2026"
+  },
+  {
+    title: "How to Set Up a Foreign-Owned Business in Saudi Arabia: 2026 Guide",
+    excerpt: "Step-by-step roadmap for global entities establishing a presence in Riyadh.",
     date: "May 10, 2024",
-    category: "Compliance",
-    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070&auto=format&fit=crop"
+    category: "Business",
+    image: "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "foreign-business-setup-ksa-2026"
   },
   {
-    title: "Top 5 Heavy Machinery Trends for Saudi Vision 2030 Projects",
-    excerpt: "Exploring the demand for specialized excavators and cranes in giga-projects like NEOM and the Red Sea.",
-    date: "April 28, 2024",
-    category: "Industrial",
-    image: "https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
-    title: "Optimizing Fleet Operations in the Middle Eastern Climate",
-    excerpt: "Technical advice on maintaining heavy trailers and pickups in extreme GCC heat and desert conditions.",
-    date: "April 15, 2024",
+    title: "Vehicle Registration in Saudi Arabia: A Complete Guide for Corporate Fleets",
+    excerpt: "Everything you need to know about ISTIMARA and fleet licensing.",
+    date: "May 08, 2024",
     category: "Operations",
-    image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=2075&auto=format&fit=crop"
+    image: "https://images.pexels.com/photos/1117452/pexels-photo-1117452.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "vehicle-registration-ksa-guide"
+  },
+  {
+    title: "Last-Mile Delivery Fleets in Saudi Arabia: Choosing Between Bikes, Vans, and Cars",
+    excerpt: "Optimizing urban distribution for the Kingdom's booming e-commerce sector.",
+    date: "May 05, 2024",
+    category: "Logistics",
+    image: "https://images.pexels.com/photos/4391470/pexels-photo-4391470.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "last-mile-delivery-fleets-ksa"
+  },
+  {
+    title: "Buying an Existing Saudi Business: A Due Diligence Checklist",
+    excerpt: "Critical assessment points for successful business acquisitions in the Gulf.",
+    date: "May 02, 2024",
+    category: "Investment",
+    image: "https://images.pexels.com/photos/5668858/pexels-photo-5668858.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "saudi-business-due-diligence"
+  },
+  {
+    title: "Foreign Property Ownership in Saudi Arabia: What Changed in 2025-2026",
+    excerpt: "Analyzing the new REGA regulations for international real estate investors.",
+    date: "April 28, 2024",
+    category: "Real Estate",
+    image: "https://images.pexels.com/photos/2044434/pexels-photo-2044434.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "foreign-property-ownership-regulations"
+  },
+  {
+    title: "Construction Pickup Fleets for Saudi Mega-Projects: Specifications, Sourcing, Pricing",
+    excerpt: "The ultimate guide to Hilux, Ranger, and Land Cruiser site vehicles.",
+    date: "April 25, 2024",
+    category: "Industrial",
+    image: "https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "construction-pickup-fleets-mega-projects"
+  },
+  {
+    title: "Saudization (Nitaqat) for Foreign-Owned Businesses: Compliance Made Simple",
+    excerpt: "How to maintain high Nitaqat levels while scaling your international team.",
+    date: "April 22, 2024",
+    category: "Compliance",
+    image: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "saudization-compliance-foreign-business"
+  },
+  {
+    title: "The State of Saudi Construction in 2026: Project Pipeline and Equipment Demand",
+    excerpt: "Forecasting machinery requirements for the next wave of Vision 2030 developments.",
+    date: "April 18, 2024",
+    category: "Industrial",
+    image: "https://images.pexels.com/photos/224924/pexels-photo-224924.jpeg?auto=compress&cs=tinysrgb&w=800",
+    slug: "saudi-construction-state-2026"
   }
 ];
 
@@ -52,11 +112,12 @@ export default function BlogPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {POSTS.map((post, i) => (
             <div key={i} className="glass-surface rounded-3xl overflow-hidden border border-white/10 flex flex-col group hover:border-gold/30 transition-all">
-              <div className="h-64 overflow-hidden">
-                <img 
+              <div className="h-64 overflow-hidden relative z-0">
+                <NextImage 
                   src={post.image} 
                   alt={post.title} 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 grayscale hover:grayscale-0"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-700 grayscale hover:grayscale-0"
                 />
               </div>
               <div className="p-8 flex-grow flex flex-col">
@@ -68,7 +129,7 @@ export default function BlogPage() {
                 </div>
                 <h3 className="font-display font-bold text-xl mb-4 group-hover:text-gold transition-colors">{post.title}</h3>
                 <p className="text-foreground/50 text-sm leading-relaxed mb-8 flex-grow">{post.excerpt}</p>
-                <a href="#" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-white hover:text-gold transition-colors">
+                <a href={`/blog/${post.slug}/`} className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-white hover:text-gold transition-colors">
                   Read Article <ArrowRight size={14} />
                 </a>
               </div>

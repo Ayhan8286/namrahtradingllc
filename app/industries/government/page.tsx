@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { Landmark, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Gavel } from "lucide-react";
 
@@ -27,13 +28,16 @@ export default function GovernmentIndustryPage() {
 
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <img 
-              src="https://images.unsplash.com/photo-1540910419316-ce3838031d25?q=80&w=2070&auto=format&fit=crop" 
+          <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl z-0">
+            <Image 
+              src="https://images.pexels.com/photos/2044434/pexels-photo-2044434.jpeg?auto=compress&cs=tinysrgb&w=1600" 
               alt="Official Architecture" 
-              className="w-full h-full object-cover grayscale opacity-40"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover opacity-60"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
           </div>
           <div>
             <h2 className="font-display font-bold text-3xl md:text-5xl mb-8 leading-tight">Public Sector <br /><span className="text-gold">Compliance</span></h2>

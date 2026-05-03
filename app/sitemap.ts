@@ -3,16 +3,18 @@ import { MetadataRoute } from 'next';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://namrahtradingllc.com';
 
-  const routes = [
+  const corePages = [
     '',
     '/about',
-    '/founder',
     '/credentials',
     '/contact',
-    '/blog',
     '/faq',
+    '/blog',
     '/privacy-policy',
     '/terms-and-conditions',
+  ];
+
+  const fleetPages = [
     '/fleet-and-equipment',
     '/fleet-and-equipment/leasing',
     '/fleet-and-equipment/rental',
@@ -22,28 +24,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/fleet-and-equipment/pickups-and-trucks',
     '/fleet-and-equipment/heavy-trailers',
     '/fleet-and-equipment/heavy-machinery',
-    '/fleet-and-equipment/heavy-machinery/excavators',
-    '/fleet-and-equipment/heavy-machinery/cranes',
-    '/fleet-and-equipment/heavy-machinery/loaders-and-bobcats',
     '/fleet-and-equipment/delivery-bikes',
+  ];
+
+  const investmentPages = [
     '/investment-services',
+    '/investment-services/foreign-investor-services',
     '/investment-services/buy-existing-business',
     '/investment-services/sell-your-business',
-    '/investment-services/foreign-investor-services',
     '/investment-services/business-opportunities',
-    '/investment-services/buy-property',
-    '/investment-services/property-investment',
     '/investment-services/commercial-real-estate',
+    '/investment-services/property-investment',
+  ];
+
+  const industryPages = [
     '/industries',
     '/industries/construction',
     '/industries/logistics-and-delivery',
     '/industries/oil-gas-and-industrial',
-    '/industries/government-and-public-sector',
+    '/industries/government',
     '/industries/events-and-hospitality',
-    '/industries/foreign-businesses-in-ksa',
+    '/industries/foreign-businesses',
   ];
 
-  return routes.map((route) => ({
+  const allRoutes = [...corePages, ...fleetPages, ...investmentPages, ...industryPages];
+
+  return allRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'weekly',

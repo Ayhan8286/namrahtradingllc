@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { Globe, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Building2 } from "lucide-react";
 
@@ -28,10 +29,12 @@ export default function ForeignBusinessIndustryPage() {
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <img 
+            <Image 
               src="https://images.unsplash.com/photo-1577412647305-991150c7d163?q=80&w=2070&auto=format&fit=crop" 
               alt="International Meeting" 
-              className="w-full h-full object-cover grayscale opacity-40"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover grayscale opacity-40"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
           </div>

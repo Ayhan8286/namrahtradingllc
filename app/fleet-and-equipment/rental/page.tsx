@@ -1,4 +1,5 @@
 import React from "react";
+import NextImage from "next/image";
 import { Metadata } from "next";
 import { Clock, MapPin, ShieldCheck, Truck, CheckCircle2, ArrowRight } from "lucide-react";
 
@@ -18,9 +19,24 @@ export default function RentalPage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Header */}
-      <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
-        <div className="max-w-4xl mx-auto">
+      <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden min-h-[500px] flex items-center justify-center">
+        {/* Background Layer */}
+        <div className="absolute inset-0 z-0">
+          <NextImage 
+            src="https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&cs=tinysrgb&w=1600" 
+            alt="Fleet Background" 
+            fill
+            priority
+            className="object-cover opacity-50"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background via-background/20 to-background" />
+        </div>
+
+        {/* Ambient Glow */}
+        <div className="absolute inset-0 bg-gold/10 blur-[120px] z-0 rounded-full translate-y-[-50%]" />
+
+        {/* Content Layer */}
+        <div className="max-w-4xl mx-auto relative z-10">
           <p className="font-display font-semibold text-gold tracking-widest text-xs uppercase mb-4">Core Silo: Fleet</p>
           <h1 className="font-display font-extrabold text-4xl md:text-7xl mb-8 leading-tight">
             Short-Term <br />
@@ -46,16 +62,17 @@ export default function RentalPage() {
       </section>
 
       {/* Comparison Section */}
-      <section className="py-20 md:py-40 px-6 bg-white/5">
+      <section className="py-20 md:py-40 px-6 bg-white/5 relative z-10">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <div className="relative h-[600px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-              <img 
-                src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=2070&auto=format&fit=crop" 
+            <div className="relative h-[600px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl z-0">
+              <NextImage 
+                src="https://images.pexels.com/photos/1117452/pexels-photo-1117452.jpeg?auto=compress&cs=tinysrgb&w=1260" 
                 alt="Construction Site Fleet" 
-                className="w-full h-full object-cover grayscale"
+                fill
+                className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
             </div>
             <div>
               <h2 className="font-display font-extrabold text-3xl md:text-5xl mb-8 leading-tight">

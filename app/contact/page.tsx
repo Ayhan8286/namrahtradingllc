@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck } from "lucide-react";
 import { ContactSection } from "@/components/ContactSection";
@@ -9,8 +10,46 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Namrah Trading LLC",
+    "image": "https://namrahtradingllc.com/assets/hero.png",
+    "@id": "https://namrahtradingllc.com/#organization",
+    "url": "https://namrahtradingllc.com/contact",
+    "telephone": "+966503022438",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2829 Al Madinah Al Munawarah Road",
+      "addressLocality": "Riyadh",
+      "postalCode": "12891",
+      "addressCountry": "SA"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 24.6469,
+      "longitude": 46.7215
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "opens": "08:00",
+      "closes": "18:00"
+    }
+  };
+
   return (
     <main className="min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center">
         <div className="max-w-4xl mx-auto">
@@ -92,10 +131,12 @@ export default function ContactPage() {
       <section className="px-6 mb-20 md:mb-40">
         <div className="max-w-7xl mx-auto h-[400px] md:h-[600px] rounded-[40px] overflow-hidden glass-surface border border-white/10 relative">
           {/* We use an image placeholder for the map to keep it premium and stylized */}
-          <img 
+          <Image 
             src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?q=80&w=2066&auto=format&fit=crop" 
             alt="Riyadh Location Map" 
-            className="w-full h-full object-cover grayscale opacity-30"
+            fill
+            sizes="100vw"
+            className="object-cover grayscale opacity-30"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
           <div className="absolute inset-0 flex items-center justify-center">

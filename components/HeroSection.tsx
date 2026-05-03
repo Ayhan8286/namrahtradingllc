@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import NextImage from "next/image";
 import { motion, useScroll, useTransform, Variants } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
@@ -45,12 +46,12 @@ export const HeroSection = () => {
     <section ref={scrollRef} className="relative min-h-[80vh] md:min-h-screen w-full overflow-hidden flex items-center pt-16 pb-12 md:pt-24 md:pb-32">
       {/* Parallax Background */}
       <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
-        <img 
+        <NextImage 
           src="/assets/hero.png" 
           alt="Machinery Fleet" 
-          className="w-full h-full object-cover scale-110"
-          loading="eager"
-          fetchPriority="high"
+          fill
+          priority
+          className="object-cover scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/20 to-transparent" />

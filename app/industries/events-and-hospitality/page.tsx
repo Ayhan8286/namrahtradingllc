@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { PartyPopper, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, UserCheck } from "lucide-react";
 
@@ -47,13 +48,16 @@ export default function EventsIndustryPage() {
               ))}
             </div>
           </div>
-          <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <img 
-              src="https://images.unsplash.com/photo-1549333341-3ef3d0263300?q=80&w=2070&auto=format&fit=crop" 
+          <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl z-0">
+            <Image 
+              src="https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1600" 
               alt="Luxury Event" 
-              className="w-full h-full object-cover grayscale opacity-40"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover opacity-60"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
           </div>
         </div>
       </section>

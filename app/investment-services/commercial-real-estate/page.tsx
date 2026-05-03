@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { Building2, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, MapPin } from "lucide-react";
 
@@ -49,10 +50,12 @@ export default function CommercialREPage() {
       <section className="py-20 md:py-40 px-6 bg-white/5 border-y border-white/5">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <img 
+            <Image 
               src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop" 
               alt="Industrial Warehouse" 
-              className="w-full h-full object-cover grayscale opacity-40"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover grayscale opacity-40"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
           </div>

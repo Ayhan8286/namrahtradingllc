@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import NextImage from "next/image";
 import { motion } from "framer-motion";
 import { ShieldCheck, Quote } from "lucide-react";
 
@@ -47,12 +48,12 @@ export const LeadershipSection = () => {
             >
               <div className="relative mb-8">
                 <div className="relative z-10 rounded-2xl md:rounded-[40px] overflow-hidden border border-white/10 shadow-2xl aspect-[4/5]">
-                  <img 
+                  <NextImage 
                     src={leader.image} 
                     alt={`${leader.name} - ${leader.title}`} 
+                    fill
+                    sizes="(max-width: 768px) 45vw, 400px"
                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                    loading="lazy"
-                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
                 </div>

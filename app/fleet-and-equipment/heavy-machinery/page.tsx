@@ -1,4 +1,5 @@
 import React from "react";
+import NextImage from "next/image";
 import { Metadata } from "next";
 import { Construction, ShieldCheck, CheckCircle2, MessageCircle } from "lucide-react";
 import { inventoryData } from "@/components/inventory-data";
@@ -57,10 +58,12 @@ export default function HeavyMachineryPage() {
             {machinery.map((item) => (
               <div key={item.id} className="glass-surface rounded-3xl overflow-hidden border border-white/5 group">
                 <div className="h-64 relative overflow-hidden">
-                  <img 
+                  <NextImage 
                     src={item.image} 
                     alt={item.name} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                    fill
+                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 30vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
                   />
                   <div className="absolute top-4 left-4">
                     <span className="bg-gold text-background text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-lg">

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import NextImage from "next/image";
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export const CredentialsSection = () => {
@@ -77,10 +78,12 @@ export const CredentialsSection = () => {
 
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 bg-background/50 p-8 rounded-3xl border border-white/5">
           <div className="text-center md:text-left flex flex-col items-center md:items-start gap-4">
-            <img 
+            <NextImage 
               src="/assets/mc-verification-qr.png" 
               alt="Ministry of Commerce Verification QR" 
-              className="w-32 h-32 rounded-xl bg-white p-2 object-cover"
+              width={128}
+              height={128}
+              className="rounded-xl bg-white p-2 object-contain"
             />
             <p className="text-xs text-white/50 max-w-[200px]">
               Scan to verify Namrah Trading directly with the Saudi Ministry of Commerce — CR 1009119360

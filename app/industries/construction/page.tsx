@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { Building, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Construction as ConstructionIcon } from "lucide-react";
 
@@ -47,13 +48,16 @@ export default function ConstructionIndustryPage() {
               ))}
             </div>
           </div>
-          <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <img 
-              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop" 
+          <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl z-0">
+            <Image 
+              src="https://images.pexels.com/photos/159306/construction-site-build-construction-structure-159306.jpeg?auto=compress&cs=tinysrgb&w=1600" 
               alt="Construction Site" 
-              className="w-full h-full object-cover grayscale opacity-40"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover opacity-60"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
             <div className="absolute bottom-10 left-10">
               <ConstructionIcon className="text-gold mb-2" size={32} />
               <p className="text-white font-display font-black text-2xl uppercase tracking-tighter">Vision 2030 Ready</p>

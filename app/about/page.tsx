@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { motion } from "framer-motion"; // Note: This will be a client component wrapper
 import { Building2, ShieldCheck, TrendingUp, Users } from "lucide-react";
@@ -14,10 +15,12 @@ export default function AboutPage() {
       {/* Hero Section */}
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
+          <Image 
             src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" 
             alt="Corporate Building" 
-            className="w-full h-full object-cover opacity-20 grayscale"
+            fill
+            priority
+            className="object-cover opacity-20 grayscale"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         </div>
@@ -80,9 +83,11 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="relative">
-            <img 
+            <Image 
               src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=2075&auto=format&fit=crop" 
               alt="Logistics Operations" 
+              width={800}
+              height={600}
               className="rounded-3xl shadow-2xl"
             />
             <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-gold/10 blur-3xl rounded-full -z-10" />

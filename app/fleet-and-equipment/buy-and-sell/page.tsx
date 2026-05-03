@@ -1,4 +1,5 @@
 import React from "react";
+import NextImage from "next/image";
 import { Metadata } from "next";
 import { Zap, Globe, ShieldCheck, Truck, CheckCircle2, ArrowRight } from "lucide-react";
 
@@ -18,9 +19,19 @@ export default function BuySellPage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Header */}
-      <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
-        <div className="max-w-4xl mx-auto">
+      <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden min-h-[500px] flex items-center justify-center">
+        <div className="absolute inset-0 z-0">
+          <NextImage 
+            src="https://images.pexels.com/photos/1010079/pexels-photo-1010079.jpeg?auto=compress&cs=tinysrgb&w=1600" 
+            alt="Logistics Background" 
+            fill
+            priority
+            className="object-cover opacity-50"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background via-background/20 to-background" />
+        </div>
+        <div className="absolute inset-0 bg-gold/10 blur-[120px] z-0 rounded-full translate-y-[-50%]" />
+        <div className="max-w-4xl mx-auto relative z-10">
           <p className="font-display font-semibold text-gold tracking-widest text-xs uppercase mb-4">Core Silo: Fleet</p>
           <h1 className="font-display font-extrabold text-4xl md:text-7xl mb-8 leading-tight">
             Buy & Sell <br />
@@ -72,10 +83,11 @@ export default function BuySellPage() {
             </div>
           </div>
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <img 
-              src="https://images.unsplash.com/photo-1542442828-287217bfb842?q=80&w=2070&auto=format&fit=crop" 
+            <NextImage 
+              src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=2070&auto=format&fit=crop" 
               alt="Truck Logistics" 
-              className="w-full h-full object-cover grayscale"
+              fill
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
           </div>

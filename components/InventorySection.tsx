@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import NextImage from "next/image";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { MessageCircle, Layers } from "lucide-react";
 import { clsx } from "clsx";
@@ -75,12 +76,12 @@ export const InventorySection = ({
                 className="inventory-item group glass-surface glass-glow rounded-3xl overflow-hidden flex flex-col transition-all duration-500 ease-out"
               >
                 <div className="relative h-32 sm:h-48 md:h-64 overflow-hidden">
-                  <img 
+                  <NextImage 
                     src={item.image} 
                     alt={item.name} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                    loading="lazy"
-                    decoding="async"
+                    fill
+                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
                   

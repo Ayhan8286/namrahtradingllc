@@ -25,18 +25,21 @@ const syne = Syne({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://namrahtradingllc.com"),
-  title: "Namrah Trading LLC | Fleet, Trading & Investment Services in Saudi Arabia",
-  description: "Saudi-licensed fleet leasing, vehicle and machinery trading, transport, and MISA-authorized investment services. SAR 30M capital, 700+ unit fleet, fully verified.",
-  keywords: ["Namrah Trading", "Fleet leasing Saudi Arabia", "Vehicle sourcing Riyadh", "MISA investment services", "Saudi Arabia corporate fleet"],
+  title: {
+    default: "Namrah Trading LLC | Fleet, Trading & Investment Services in Saudi Arabia",
+    template: "%s | Namrah Trading LLC"
+  },
+  description: "Namrah Trading LLC is a Saudi-based leader in corporate fleet leasing, heavy machinery trading, and MISA-licensed foreign investment advisory. SAR 30M Capital.",
+  keywords: ["Fleet Leasing Saudi Arabia", "Heavy Machinery Trading Riyadh", "MISA Investment Advisory", "REGA Real Estate Saudi", "Corporate Fleet KSA"],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: "Namrah Trading LLC | Fleet, Trading & Investment Services",
-    description: "Saudi-licensed fleet leasing, vehicle and machinery trading, transport, and MISA-authorized investment services.",
+    title: "Namrah Trading LLC",
+    description: "Integrated Fleet & Investment Partner in Saudi Arabia.",
     url: "https://namrahtradingllc.com",
     siteName: "Namrah Trading LLC",
-    locale: "en_SA",
+    locale: "en_US",
     type: "website",
   },
 };
@@ -76,6 +79,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <head>
         <Script
@@ -98,7 +102,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground tracking-tight">
+      <body 
+        className="min-h-full flex flex-col bg-background text-foreground tracking-tight"
+        suppressHydrationWarning
+      >
         <GlassNavbar />
         
         <div className="flex-grow pt-24 md:pt-32">

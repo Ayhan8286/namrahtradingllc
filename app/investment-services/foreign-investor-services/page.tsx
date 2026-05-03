@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { Globe, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Landmark } from "lucide-react";
 
@@ -72,10 +73,12 @@ export default function ForeignInvestorPage() {
             </div>
           </div>
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <img 
+            <Image 
               src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" 
               alt="Corporate Riyadh" 
-              className="w-full h-full object-cover grayscale opacity-40"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover grayscale opacity-40"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
             <div className="absolute inset-0 flex items-center justify-center p-12 text-center">

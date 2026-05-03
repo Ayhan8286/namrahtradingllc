@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Metadata } from "next";
 import { Zap, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Construction } from "lucide-react";
 
@@ -48,10 +49,12 @@ export default function OilGasIndustryPage() {
             </div>
           </div>
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <img 
+            <Image 
               src="https://images.unsplash.com/photo-1543083115-638c32cd3d58?q=80&w=2070&auto=format&fit=crop" 
               alt="Industrial Plant" 
-              className="w-full h-full object-cover grayscale opacity-40"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover grayscale opacity-40"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
           </div>
