@@ -11,15 +11,20 @@ import { StatCard } from "@/components/StatCard";
 import { ServicesSection } from "@/components/ServicesSection";
 import { InventorySection } from "@/components/InventorySection";
 import { ProcessSection } from "@/components/ProcessSection";
+import { LeadershipSection } from "@/components/LeadershipSection";
+import { CredentialsSection } from "@/components/CredentialsSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
-  const [activeFilter, setActiveFilter] = React.useState("All");
   const [inquiryText, setInquiryText] = React.useState("");
 
   const handleFilterSelect = (cat: string) => {
-    setActiveFilter(cat);
+    // Native framework-independent filtering fallback
+    setTimeout(() => {
+      const btn = document.querySelector(`.inventory-filter-btn[data-filter="${cat}"]`) as HTMLButtonElement;
+      if (btn) btn.click();
+    }, 100);
     const element = document.getElementById("inventory");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -40,25 +45,21 @@ export default function Home() {
       <HeroSection />
       
       {/* Stats Bar */}
-      <section className="relative z-20 mt-12 px-6">
+      <section className="relative z-20 mt-6 md:mt-12 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
-          <StatCard label="Asset Categories" value="12+" delay={0.1} />
-          <StatCard label="Active Fleet" value="500+" delay={0.2} />
-          <StatCard label="Certified Sourcing" value="100%" delay={0.3} />
-          <StatCard label="Global Partners" value="25+" delay={0.4} />
+          <StatCard label="Fleet Units" value="700+" delay={0.1} />
+          <StatCard label="Registered Capital" value="SAR 30M" delay={0.2} />
+          <StatCard label="Licensed Entities" value="2" delay={0.3} />
+          <StatCard label="Asset Categories" value="6" delay={0.4} />
         </div>
       </section>
 
       <ServicesSection onFilterSelect={handleFilterSelect} />
       
-      <InventorySection 
-        activeFilter={activeFilter} 
-        setActiveFilter={setActiveFilter} 
-        onInquire={handleInquire}
-      />
+      <InventorySection />
 
       {/* Parallax Content Divider */}
-      <section className="py-20 md:py-40 relative">
+      <section className="py-10 md:py-40 relative">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <motion.h2 
             initial={{ opacity: 0, scale: 0.95 }}
@@ -73,6 +74,10 @@ export default function Home() {
 
       <ProcessSection />
       
+      <LeadershipSection />
+      
+      <CredentialsSection />
+      
       <ContactSection 
         inquiryValue={inquiryText} 
         setInquiryValue={setInquiryText} 
@@ -82,7 +87,7 @@ export default function Home() {
 
       {/* Persistent WhatsApp Trigger */}
       <motion.a 
-        href="https://wa.me/971501234567"
+        href="https://wa.me/966503022438"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         whileHover={{ scale: 1.1 }}

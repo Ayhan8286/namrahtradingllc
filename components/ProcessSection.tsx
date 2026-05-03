@@ -22,7 +22,7 @@ export const ProcessSection = () => {
     {
       num: "03",
       title: "Executive Facilitation",
-      desc: "Seamless GCC delivery, corporate proxy setup, and asset documentation handled by our elite logistics team.",
+      desc: "Seamless GCC delivery, corporate fleet management, and asset documentation handled by our elite logistics team.",
       icon: Truck
     }
   ];
@@ -44,7 +44,6 @@ export const ProcessSection = () => {
           {steps.map((step, index) => (
             <motion.div
               key={step.num}
-              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
