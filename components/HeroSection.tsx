@@ -61,6 +61,7 @@ export const HeroSection = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
         <motion.div 
           variants={containerVariants}
+          initial={false}
           animate="visible"
           className="max-w-4xl"
         >

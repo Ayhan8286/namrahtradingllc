@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin, Clock } from "lucide-react";
 export const Footer = () => (
   <footer className="pt-16 pb-8 px-6 border-t border-white/5 bg-dark-surface mt-20 relative z-20">
     <div className="max-w-[1400px] mx-auto">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-16">
         
         {/* Column 1: About */}
         <div>
@@ -26,7 +26,19 @@ export const Footer = () => (
           </div>
         </div>
 
-        {/* Column 2: Fleet & Equipment */}
+        {/* Column 2: Company */}
+        <div>
+          <h3 className="font-display font-bold text-white mb-6 uppercase tracking-widest text-xs">Company</h3>
+          <ul className="space-y-4 text-sm font-medium text-foreground/60">
+            <li><Link href="/about" className="hover:text-gold transition-colors">About Us</Link></li>
+            <li><Link href="/founder" className="hover:text-gold transition-colors">Founder & Leadership</Link></li>
+            <li><Link href="/credentials" className="hover:text-gold transition-colors">Verified Credentials</Link></li>
+            <li><Link href="/faq" className="hover:text-gold transition-colors">FAQ</Link></li>
+            <li><Link href="/blog" className="hover:text-gold transition-colors">Industrial Blog</Link></li>
+          </ul>
+        </div>
+
+        {/* Column 3: Fleet & Equipment */}
         <div>
           <h3 className="font-display font-bold text-white mb-6 uppercase tracking-widest text-xs">Fleet & Equipment</h3>
           <ul className="space-y-4 text-sm font-medium text-foreground/60">
@@ -38,15 +50,15 @@ export const Footer = () => (
           </ul>
         </div>
 
-        {/* Column 3: Investment Services */}
+        {/* Column 4: Investment Services */}
         <div>
           <h3 className="font-display font-bold text-white mb-6 uppercase tracking-widest text-xs">Investment Services</h3>
           <ul className="space-y-4 text-sm font-medium text-foreground/60">
-            <li><Link href="/investment-services/buy-existing-business" className="hover:text-gold transition-colors">Buy Existing Business</Link></li>
-            <li><Link href="/investment-services/sell-your-business" className="hover:text-gold transition-colors">Sell Your Business</Link></li>
             <li><Link href="/investment-services/foreign-investor-services" className="hover:text-gold transition-colors">Foreign Investor (MISA)</Link></li>
             <li><Link href="/investment-services/property-investment" className="hover:text-gold transition-colors">Property Investment (REGA)</Link></li>
             <li><Link href="/investment-services/commercial-real-estate" className="hover:text-gold transition-colors">Commercial Real Estate</Link></li>
+            <li><Link href="/industries/construction" className="hover:text-gold transition-colors">Construction Solutions</Link></li>
+            <li><Link href="/industries/oil-gas-and-industrial" className="hover:text-gold transition-colors">Oil & Gas Logistics</Link></li>
           </ul>
         </div>
 

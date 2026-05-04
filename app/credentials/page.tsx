@@ -1,10 +1,34 @@
 import React from "react";
 import { Metadata } from "next";
+import Script from "next/script";
+import NextImage from "next/image";
 import { ShieldCheck, FileText, Download, Building2, Landmark, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Verified Credentials | Namrah Trading LLC",
-  description: "View the official licenses and verified corporate credentials of Namrah Trading LLC and Gulf Namrah Transport Co.",
+  title: "Verified Saudi Credentials | Namrah Trading LLC | Riyadh",
+  description: "View the official licenses and verified corporate credentials of Namrah Trading LLC and Gulf Namrah Transport Co. SAR 30M capital, fully compliant Saudi entity.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/credentials/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Credentials",
+      "item": "https://namrahtradingllc.com/credentials"
+    }
+  ]
 };
 
 export default function CredentialsPage() {
@@ -40,6 +64,11 @@ export default function CredentialsPage() {
 
   return (
     <main className="min-h-screen bg-background pb-20">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center">
         <div className="max-w-4xl mx-auto">
@@ -58,11 +87,12 @@ export default function CredentialsPage() {
       {/* QR Code Section */}
       <section className="px-6 mb-20 md:mb-40">
         <div className="max-w-4xl mx-auto glass-surface rounded-[40px] p-8 md:p-16 border border-white/10 flex flex-col md:flex-row items-center gap-12 text-center md:text-left">
-          <div className="w-48 h-48 md:w-64 md:h-64 bg-white p-4 rounded-3xl shrink-0 shadow-2xl">
-            <img 
+          <div className="relative w-48 h-48 md:w-64 md:h-64 bg-white p-4 rounded-3xl shrink-0 shadow-2xl">
+            <NextImage 
               src="/assets/mc-verification-qr.png" 
-              alt="Ministry of Commerce Verification QR" 
-              className="w-full h-full object-contain"
+              alt="Ministry of Commerce Verification QR Code for Namrah Trading" 
+              fill
+              className="object-contain p-4"
             />
           </div>
           <div>

@@ -1,69 +1,84 @@
-"use client";
+import { Metadata } from "next";
+import Script from "next/script";
+import { HomeClient } from "@/components/HomeClient";
 
-import React from "react";
-import { motion } from "framer-motion";
+export const metadata: Metadata = {
+  title: "Namrah Trading LLC | Fleet Leasing & Investment Services Saudi Arabia",
+  description: "Saudi-licensed fleet leasing, vehicle and machinery trading, MISA-licensed foreign investment, and REGA-licensed real estate advisory. SAR 30M capital, 700+ unit fleet, fully verified Riyadh-based partner.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/",
+  },
+  openGraph: {
+    title: "Namrah Trading LLC | Fleet Leasing & Investment Services Saudi Arabia",
+    description: "Saudi-licensed fleet leasing, vehicle and machinery trading, MISA-licensed foreign investment, and REGA-licensed real estate advisory. SAR 30M capital, 700+ unit fleet, fully verified Riyadh-based partner.",
+    url: "https://namrahtradingllc.com",
+  },
+};
 
-// ── Modular Components ──
-import { HeroSection } from "@/components/HeroSection";
-import { StatCard } from "@/components/StatCard";
-import { ServicesSection } from "@/components/ServicesSection";
-import { InventorySection } from "@/components/InventorySection";
-import { ProcessSection } from "@/components/ProcessSection";
-import { LeadershipSection } from "@/components/LeadershipSection";
-import { CredentialsSection } from "@/components/CredentialsSection";
-import { ContactSection } from "@/components/ContactSection";
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    }
+  ]
+};
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Namrah Trading LLC",
+  "image": "https://namrahtradingllc.com/assets/og-image.jpg",
+  "@id": "https://namrahtradingllc.com",
+  "url": "https://namrahtradingllc.com",
+  "telephone": "+966503022438",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2829 Al Madinah Al Munawarah Road, Al Faisaliyah District",
+    "addressLocality": "Riyadh",
+    "postalCode": "12891",
+    "addressCountry": "SA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 24.6877,
+    "longitude": 46.7219
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "opens": "08:00",
+    "closes": "18:00"
+  },
+  "sameAs": [
+    "https://wa.me/966503022438"
+  ]
+};
 
 export default function Home() {
-  const [activeFilter, setActiveFilter] = React.useState("All");
-
-  const handleFilterSelect = (cat: string) => {
-    setActiveFilter(cat);
-    const element = document.getElementById("inventory");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <main className="bg-background">
-      <HeroSection />
-      
-      {/* Stats Bar */}
-      <section className="relative z-20 mt-6 md:mt-12 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
-          <StatCard label="Fleet Units" value="700+" delay={0.1} />
-          <StatCard label="Registered Capital" value="SAR 30M" delay={0.2} />
-          <StatCard label="Licensed Entities" value="2" delay={0.3} />
-          <StatCard label="Asset Categories" value="6" delay={0.4} />
-        </div>
-      </section>
-
-      <ServicesSection onFilterSelect={handleFilterSelect} />
-      
-      <InventorySection activeFilter={activeFilter} setActiveFilter={setActiveFilter} />
-
-      {/* Parallax Content Divider */}
-      <section className="py-10 md:py-40 relative">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <motion.h2 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="font-display font-extrabold text-3xl md:text-7xl mb-12"
-          >
-            Sourced for <br /> <span className="text-gold-gradient">The Infinite Road</span>
-          </motion.h2>
-          <div className="gold-line mx-auto w-40" />
-        </div>
-      </section>
-
-      <ProcessSection />
-      
-      <LeadershipSection />
-      
-      <CredentialsSection />
-      
-      <ContactSection />
-    </main>
+    <>
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        id="local-business-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
+      <HomeClient />
+    </>
   );
 }

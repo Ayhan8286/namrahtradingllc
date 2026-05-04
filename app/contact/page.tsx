@@ -1,55 +1,80 @@
 import React from "react";
 import Image from "next/image";
 import { Metadata } from "next";
+import Script from "next/script";
 import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck } from "lucide-react";
 import { ContactSection } from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Namrah Trading LLC",
-  description: "Get in touch with Namrah Trading LLC. Our Riyadh headquarters is ready to assist with your fleet, trading, and investment requirements.",
+  title: "Contact Namrah Trading LLC | Riyadh HQ | Fleet & Investment Strategy",
+  description: "Contact our Riyadh headquarters for corporate fleet leasing, MISA investment advisory, and vehicle trading services. Licensed Saudi LLC, SAR 30M capital. Professional consultations available.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/contact/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Contact",
+      "item": "https://namrahtradingllc.com/contact"
+    }
+  ]
+};
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://namrahtradingllc.com/#localbusiness",
+  "name": "Namrah Trading LLC",
+  "image": "https://namrahtradingllc.com/assets/og-image.jpg",
+  "telephone": "+966503022438",
+  "email": "shahzad@namrahtrading.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2829 Al Madinah Al Munawarah Road, Al Faisaliyah District",
+    "addressLocality": "Riyadh",
+    "postalCode": "12891",
+    "addressCountry": "SA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "24.7136",
+    "longitude": "46.6753"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+    "opens": "08:00",
+    "closes": "18:00"
+  },
+  "priceRange": "$$$"
 };
 
 export default function ContactPage() {
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Namrah Trading LLC",
-    "image": "https://namrahtradingllc.com/assets/hero.png",
-    "@id": "https://namrahtradingllc.com/#organization",
-    "url": "https://namrahtradingllc.com/contact",
-    "telephone": "+966503022438",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "2829 Al Madinah Al Munawarah Road",
-      "addressLocality": "Riyadh",
-      "postalCode": "12891",
-      "addressCountry": "SA"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 24.6469,
-      "longitude": 46.7215
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday"
-      ],
-      "opens": "08:00",
-      "closes": "18:00"
-    }
-  };
-
   return (
     <main className="min-h-screen bg-background">
-      <script
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        id="localbusiness-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
+
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center">
         <div className="max-w-4xl mx-auto">
@@ -132,8 +157,8 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto h-[400px] md:h-[600px] rounded-[40px] overflow-hidden glass-surface border border-white/10 relative">
           {/* We use an image placeholder for the map to keep it premium and stylized */}
           <Image 
-            src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?q=80&w=2066&auto=format&fit=crop" 
-            alt="Riyadh Location Map" 
+            src="/assets/localized/riyadh-map-visual.jpg" 
+            alt="Riyadh HQ Location Visual for Namrah Trading" 
             fill
             sizes="100vw"
             className="object-cover grayscale opacity-30"

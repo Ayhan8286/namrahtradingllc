@@ -1,16 +1,50 @@
-import React from "react";
-import Image from "next/image";
 import { Metadata } from "next";
+import Script from "next/script";
+import NextImage from "next/image";
 import { Zap, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Construction } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Oil, Gas & Industrial Solutions | Namrah Trading LLC",
-  description: "Specialized machinery and rugged fleet solutions for the Saudi energy and industrial sectors. Supplying explosion-proof specs and heavy-duty 4x4s for remote zones.",
+  title: "Oil & Gas Fleet Solutions | Saudi Arabia | Namrah Trading",
+  description: "Specialized rugged fleet and heavy machinery for Saudi Arabian oil, gas, and industrial zones. Aramco-compliant specs, remote site support, and specialized equipment sourcing.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/industries/oil-gas-and-industrial/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Industries",
+      "item": "https://namrahtradingllc.com/industries"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Oil, Gas & Industrial",
+      "item": "https://namrahtradingllc.com/industries/oil-gas-and-industrial"
+    }
+  ]
 };
 
 export default function OilGasIndustryPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
         <div className="max-w-4xl mx-auto">
@@ -49,9 +83,9 @@ export default function OilGasIndustryPage() {
             </div>
           </div>
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <Image 
-              src="https://images.unsplash.com/photo-1543083115-638c32cd3d58?q=80&w=2070&auto=format&fit=crop" 
-              alt="Industrial Plant" 
+            <NextImage 
+              src="/assets/localized/oil-gas-industrial-saudi.jpg" 
+              alt="Oil Gas Industrial Plant Saudi Arabia" 
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover grayscale opacity-40"

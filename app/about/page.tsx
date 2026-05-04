@@ -1,23 +1,49 @@
-import React from "react";
-import Image from "next/image";
 import { Metadata } from "next";
-import { motion } from "framer-motion"; // Note: This will be a client component wrapper
+import Script from "next/script";
 import { Building2, ShieldCheck, TrendingUp, Users } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Us | Namrah Trading LLC",
-  description: "Learn about Namrah Trading LLC, Saudi Arabia's vertically integrated partner for fleet leasing, machinery trading, and investment advisory.",
+  title: "About Namrah Trading LLC | Saudi Arabia's Integrated Fleet & Investment Partner",
+  description: "Riyadh-based Saudi LLC with SAR 30M capital, 700+ vehicle fleet, dual-licensed for trading and transport. Discover Namrah's commitment to compliance, growth, and Vision 2030 partnership.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/about/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About",
+      "item": "https://namrahtradingllc.com/about"
+    }
+  ]
 };
 
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-background">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Hero Section */}
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image 
-            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" 
-            alt="Corporate Building" 
+            src="/assets/localized/corporate-building-riyadh.jpg" 
+            alt="Corporate Building Riyadh" 
             fill
             priority
             className="object-cover opacity-20 grayscale"
@@ -84,8 +110,8 @@ export default function AboutPage() {
           </div>
           <div className="relative">
             <Image 
-              src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=2075&auto=format&fit=crop" 
-              alt="Logistics Operations" 
+              src="/assets/localized/logistics-operations-saudi.jpg" 
+              alt="Logistics Operations Saudi" 
               width={800}
               height={600}
               className="rounded-3xl shadow-2xl"

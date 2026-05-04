@@ -1,14 +1,43 @@
-import React from "react";
 import { Metadata } from "next";
+import Script from "next/script";
+import NextImage from "next/image";
 
 export const metadata: Metadata = {
-  title: "Founder & Leadership | Namrah Trading LLC",
-  description: "Meet the leadership behind Namrah Trading LLC. Muhammad Shahzad and Talha Javed are committed to Saudi Arabia's industrial and logistics growth.",
+  title: "Founder & Leadership | Namrah Trading LLC | Saudi Arabia",
+  description: "Meet the leadership behind Namrah Trading LLC. Muhammad Shahzad and Talha Javed are committed to Saudi Arabia's industrial and logistics growth. Riyadh-based Saudi LLC.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/founder/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Founder & Leadership",
+      "item": "https://namrahtradingllc.com/founder"
+    }
+  ]
 };
 
 export default function FounderPage() {
   return (
     <main className="min-h-screen bg-background">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center">
         <div className="max-w-4xl mx-auto">
@@ -29,11 +58,12 @@ export default function FounderPage() {
           
           {/* Muhammad Shahzad */}
           <div className="flex flex-col md:flex-row gap-10 items-start">
-            <div className="w-full md:w-80 h-96 rounded-3xl overflow-hidden glass-surface border border-white/10 shrink-0">
-              <img 
+            <div className="relative w-full md:w-80 h-96 rounded-3xl overflow-hidden glass-surface border border-white/10 shrink-0">
+              <NextImage 
                 src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" 
-                alt="Muhammad Shahzad" 
-                className="w-full h-full object-cover grayscale"
+                alt="Muhammad Shahzad - Founder of Namrah Trading" 
+                fill
+                className="object-cover grayscale"
               />
             </div>
             <div className="flex-grow pt-4">
@@ -55,11 +85,12 @@ export default function FounderPage() {
 
           {/* Talha Javed */}
           <div className="flex flex-col md:flex-row gap-10 items-start">
-            <div className="w-full md:w-80 h-96 rounded-3xl overflow-hidden glass-surface border border-white/10 shrink-0">
-              <img 
+            <div className="relative w-full md:w-80 h-96 rounded-3xl overflow-hidden glass-surface border border-white/10 shrink-0">
+              <NextImage 
                 src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop" 
-                alt="Talha Javed" 
-                className="w-full h-full object-cover grayscale"
+                alt="Talha Javed - COO of Namrah Trading" 
+                fill
+                className="object-cover grayscale"
               />
             </div>
             <div className="flex-grow pt-4">

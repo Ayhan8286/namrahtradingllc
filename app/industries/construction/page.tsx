@@ -1,16 +1,49 @@
-import React from "react";
-import Image from "next/image";
 import { Metadata } from "next";
+import Script from "next/script";
 import { Building, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Construction as ConstructionIcon } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Construction Sector Solutions | Namrah Trading LLC",
-  description: "Specialized fleet and machinery solutions for the Saudi construction industry. Supplying excavators, cranes, and site transport for giga-projects and infrastructure.",
+  title: "Construction Fleet Solutions in Saudi Arabia | Hilux, Excavators, Cranes",
+  description: "Fleet and equipment partner for Saudi construction companies and Vision 2030 contractors. Hilux fleets, dump trucks, excavators, cranes — leased, rented, or sourced. Site-ready delivery.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/industries/construction/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Industries",
+      "item": "https://namrahtradingllc.com/industries"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Construction",
+      "item": "https://namrahtradingllc.com/industries/construction"
+    }
+  ]
 };
 
 export default function ConstructionIndustryPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
         <div className="max-w-4xl mx-auto">

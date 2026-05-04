@@ -1,11 +1,55 @@
 import React from "react";
 import NextImage from "next/image";
 import { Metadata } from "next";
+import Script from "next/script";
 import { ShieldCheck, Calendar, Wrench, FileText, CheckCircle2, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Corporate Fleet Leasing | Namrah Trading LLC",
-  description: "B2B fleet leasing solutions in Saudi Arabia. Compliant, long-term leasing for cars, SUVs, and heavy machinery with full maintenance and registration management.",
+  title: "Corporate Fleet Leasing in Saudi Arabia | Namrah Trading",
+  description: "Long-term fleet leasing in Saudi Arabia from Namrah Trading. Cars, SUVs, pickups, trucks, and machinery with full registration, insurance, and maintenance included. Request a custom fleet quote.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/fleet-and-equipment/leasing/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Fleet & Equipment",
+      "item": "https://namrahtradingllc.com/fleet-and-equipment"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Corporate Fleet Leasing",
+      "item": "https://namrahtradingllc.com/fleet-and-equipment/leasing"
+    }
+  ]
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Corporate Fleet Leasing",
+  "provider": {
+    "@type": "Organization",
+    "name": "Namrah Trading LLC"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Saudi Arabia"
+  },
+  "description": "Long-term fleet leasing in Saudi Arabia from Namrah Trading. Cars, SUVs, pickups, trucks, and machinery with full registration, insurance, and maintenance included."
 };
 
 const FEATURES = [
@@ -18,13 +62,25 @@ const FEATURES = [
 export default function LeasingPage() {
   return (
     <main className="min-h-screen bg-background">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        id="service-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1964&auto=format&fit=crop" 
-            alt="Corporate Fleet Background" 
-            className="w-full h-full object-cover"
+          <NextImage 
+            src="/assets/localized/corporate-fleet-leasing-ksa.jpg" 
+            alt="Corporate Fleet Leasing KSA" 
+            fill
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         </div>
@@ -80,10 +136,11 @@ export default function LeasingPage() {
             </div>
           </div>
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
-            <img 
-              src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=2070&auto=format&fit=crop" 
-              alt="Fleet of Cars" 
-              className="w-full h-full object-cover"
+            <NextImage 
+              src="/assets/localized/fleet-inventory-namrah.jpg" 
+              alt="Fleet Inventory Namrah" 
+              fill
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
             <div className="absolute bottom-10 left-10">

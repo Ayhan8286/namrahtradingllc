@@ -1,11 +1,55 @@
 import React from "react";
 import Image from "next/image";
 import { Metadata } from "next";
+import Script from "next/script";
 import { Globe, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Landmark } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Foreign Investor Services (MISA) | Namrah Trading LLC",
-  description: "MISA-authorized advisory for foreign businesses entering the Saudi market. We help you establish 100% legal, non-proxy entities in compliance with KSA laws.",
+  title: "Foreign Investor Services in Saudi Arabia | MISA Advisory",
+  description: "MISA-licensed foreign investment advisory for businesses entering Saudi Arabia. Full setup support, licensed entity establishment, and ongoing operational services. Confidential consultation available.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/investment-services/foreign-investor-services/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Investment Services",
+      "item": "https://namrahtradingllc.com/investment-services"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Foreign Investor Services",
+      "item": "https://namrahtradingllc.com/investment-services/foreign-investor-services"
+    }
+  ]
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Foreign Investor Services (MISA)",
+  "provider": {
+    "@type": "Organization",
+    "name": "Namrah Trading LLC"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Saudi Arabia"
+  },
+  "description": "MISA-licensed foreign investment advisory for businesses entering Saudi Arabia. Full setup support, licensed entity establishment, and ongoing operational services."
 };
 
 const MISA_STEPS = [
@@ -18,6 +62,17 @@ const MISA_STEPS = [
 export default function ForeignInvestorPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        id="service-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />

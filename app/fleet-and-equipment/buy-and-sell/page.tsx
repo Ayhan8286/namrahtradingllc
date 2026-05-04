@@ -1,11 +1,40 @@
 import React from "react";
 import NextImage from "next/image";
 import { Metadata } from "next";
+import Script from "next/script";
 import { Zap, Globe, ShieldCheck, Truck, CheckCircle2, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Buy & Sell Assets | Namrah Trading LLC",
-  description: "Direct procurement and disposal of vehicles, trucks, and heavy machinery in Saudi Arabia. Global sourcing and GCC-wide delivery for industrial equipment.",
+  title: "Buy & Sell Industrial Assets | Saudi Arabia | Namrah Trading",
+  description: "Global procurement and disposal of corporate fleets, trucks, and heavy machinery in Saudi Arabia. We buy and sell GCC-spec vehicles and industrial equipment. Direct agency service.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/fleet-and-equipment/buy-and-sell/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Fleet & Equipment",
+      "item": "https://namrahtradingllc.com/fleet-and-equipment"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Buy & Sell Assets",
+      "item": "https://namrahtradingllc.com/fleet-and-equipment/buy-and-sell"
+    }
+  ]
 };
 
 const TRADING_FEATURES = [
@@ -18,6 +47,12 @@ const TRADING_FEATURES = [
 export default function BuySellPage() {
   return (
     <main className="min-h-screen bg-background">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden min-h-[500px] flex items-center justify-center">
         <div className="absolute inset-0 z-0">

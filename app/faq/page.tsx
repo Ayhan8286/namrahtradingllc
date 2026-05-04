@@ -1,10 +1,64 @@
 import React from "react";
 import { Metadata } from "next";
+import Script from "next/script";
 import { HelpCircle, ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Namrah Trading LLC",
-  description: "Common questions about fleet leasing, machinery trading, and investment services in Saudi Arabia.",
+  title: "Saudi Fleet & Investment FAQ | Namrah Trading LLC",
+  description: "Find answers to common questions about industrial fleet leasing, heavy machinery trading, MISA investment advisory, and Saudi commercial compliance.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/faq/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "FAQ",
+      "item": "https://namrahtradingllc.com/faq"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Namrah Trading a Saudi-licensed company?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Namrah Trading Co. is a fully licensed Saudi Arabian Limited Liability Company headquartered in Riyadh, operating under Commercial Registration (CR) 1009119360. We operate with a registered capital of SAR 30,000,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What types of fleet assets do you offer for lease?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We own and maintain a fleet of over 700 units, including passenger cars, SUVs, pickup trucks, heavy trailers, and specialized construction machinery (excavators, loaders, etc.). All assets are GCC-specification and fleet-ready."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer 'tasattur' or nominee sponsorship services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We strictly adhere to the Saudi Anti-Concealment Law. We do not provide proxy ownership or nominee sponsorship. We offer legitimate B2B services, including asset leasing and MISA-authorized investment advisory, where the foreign entity operates legally through licensed frameworks."
+      }
+    }
+  ]
 };
 
 const FAQS = [
@@ -37,6 +91,17 @@ const FAQS = [
 export default function FAQPage() {
   return (
     <main className="min-h-screen bg-background">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center">
         <div className="max-w-4xl mx-auto">
           <HelpCircle size={48} className="text-gold mx-auto mb-6" />

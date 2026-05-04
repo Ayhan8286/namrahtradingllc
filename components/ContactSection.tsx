@@ -6,12 +6,15 @@ import { Mail, MessageCircle, Package, ShieldCheck } from "lucide-react";
 export const ContactSection = () => {
   const [fullName, setFullName] = React.useState("");
   const [company, setCompany] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [phone, setPhone] = React.useState("");
+  const [serviceInterest, setServiceInterest] = React.useState("");
   const [inquiryValue, setInquiryValue] = React.useState("");
 
   const handleInitiateSourcing = (e: React.FormEvent) => {
     e.preventDefault();
     
-    const message = `Hello Namrah Trading LLC,\n\nI am interested in a quote for industrial assets.\n\n*Details:*\n- *Name:* ${fullName || "Not provided"}\n- *Company:* ${company || "Not provided"}\n- *Requirement:* ${inquiryValue}`;
+    const message = `Hello Namrah Trading LLC,\n\nI am interested in a quote for industrial assets.\n\n*Details:*\n- *Name:* ${fullName}\n- *Company:* ${company}\n- *Email:* ${email}\n- *Phone:* ${phone}\n- *Service:* ${serviceInterest}\n- *Requirement:* ${inquiryValue}`;
     
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/966503022438?text=${encodedMessage}`;
@@ -81,7 +84,48 @@ export const ContactSection = () => {
                   required
                 />
               </div>
+              <div className="space-y-3">
+                <label className="text-xs font-bold text-gold uppercase tracking-widest">Email Address</label>
+                <input 
+                  type="email" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 focus:border-gold outline-none transition-all" 
+                  placeholder="mohammed@company.com" 
+                  required
+                />
+              </div>
+              <div className="space-y-3">
+                <label className="text-xs font-bold text-gold uppercase tracking-widest">Phone Number</label>
+                <input 
+                  type="tel" 
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 focus:border-gold outline-none transition-all" 
+                  placeholder="+966 50 000 0000" 
+                  required
+                />
+              </div>
             </div>
+            
+            <div className="space-y-3">
+              <label className="text-xs font-bold text-gold uppercase tracking-widest">Service Interest</label>
+              <select 
+                value={serviceInterest}
+                onChange={(e) => setServiceInterest(e.target.value)}
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 focus:border-gold outline-none transition-all appearance-none text-white/60"
+                required
+              >
+                <option value="" disabled className="bg-background">Select a service...</option>
+                <option value="Fleet Leasing" className="bg-background">Fleet Leasing</option>
+                <option value="Fleet Rental" className="bg-background">Fleet Rental</option>
+                <option value="Buy & Sell Vehicles" className="bg-background">Buy & Sell Vehicles</option>
+                <option value="Heavy Machinery" className="bg-background">Heavy Machinery</option>
+                <option value="MISA Investment Advisory" className="bg-background">MISA Investment Advisory</option>
+                <option value="Real Estate Advisory" className="bg-background">Real Estate Advisory</option>
+              </select>
+            </div>
+
             <div className="space-y-3">
               <label className="text-xs font-bold text-gold uppercase tracking-widest">Requirement</label>
               <textarea 
@@ -104,3 +148,4 @@ export const ContactSection = () => {
     </section>
   );
 };
+

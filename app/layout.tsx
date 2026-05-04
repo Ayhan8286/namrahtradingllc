@@ -29,18 +29,42 @@ export const metadata: Metadata = {
     default: "Namrah Trading LLC | Fleet, Trading & Investment Services in Saudi Arabia",
     template: "%s | Namrah Trading LLC"
   },
-  description: "Namrah Trading LLC is a Saudi-based leader in corporate fleet leasing, heavy machinery trading, and MISA-licensed foreign investment advisory. SAR 30M Capital.",
-  keywords: ["Fleet Leasing Saudi Arabia", "Heavy Machinery Trading Riyadh", "MISA Investment Advisory", "REGA Real Estate Saudi", "Corporate Fleet KSA"],
+  description: "Saudi-licensed fleet leasing, vehicle and machinery trading, MISA-licensed foreign investment, and REGA-licensed real estate advisory. SAR 30M capital, 700+ unit fleet.",
   alternates: {
     canonical: '/',
+    languages: {
+      'en': 'https://namrahtradingllc.com/',
+      'ar': 'https://namrahtradingllc.com/ar/',
+      'x-default': 'https://namrahtradingllc.com/',
+    },
   },
   openGraph: {
-    title: "Namrah Trading LLC",
-    description: "Integrated Fleet & Investment Partner in Saudi Arabia.",
+    title: "Namrah Trading LLC | Fleet Leasing & Investment Services Saudi Arabia",
+    description: "Saudi-licensed fleet leasing, vehicle and machinery trading, MISA-licensed foreign investment, and REGA-licensed real estate advisory. SAR 30M capital.",
     url: "https://namrahtradingllc.com",
     siteName: "Namrah Trading LLC",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://namrahtradingllc.com/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Namrah Trading LLC - Fleet & Investment Services",
+      }
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Namrah Trading LLC | Fleet Leasing & Investment Services Saudi Arabia",
+    description: "Saudi-licensed fleet leasing, vehicle and machinery trading, MISA-licensed foreign investment, and REGA-licensed real estate advisory. SAR 30M capital.",
+    images: ["https://namrahtradingllc.com/assets/og-image.jpg"],
+  },
+  verification: {
+    google: "REPLACE_WITH_VERIFICATION_TOKEN",
+    other: {
+      "msvalidate.01": "REPLACE_WITH_BING_TOKEN",
+    },
   },
 };
 
@@ -50,24 +74,32 @@ const organizationSchema = {
   "name": "Namrah Trading LLC",
   "alternateName": "شركة نمره للتجارة",
   "url": "https://namrahtradingllc.com",
-  "logo": "https://namrahtradingllc.com/assets/mc-verification-qr.png",
+  "logo": "https://namrahtradingllc.com/assets/logo.png",
+  "description": "Saudi-licensed integrated fleet, trading, and investment services company in Riyadh.",
+  "foundingDate": "2024-10",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2829 Al Madinah Al Munawarah Road, Al Faisaliyah District",
+    "addressLocality": "Riyadh",
+    "postalCode": "12891",
+    "addressCountry": "SA"
+  },
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+966-50-302-2438",
+    "telephone": "+966503022438",
     "contactType": "customer service",
     "email": "shahzad@namrahtrading.com",
     "availableLanguage": ["English", "Arabic"]
   },
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "2829 Al Madinah Al Munawarah Road",
-    "addressLocality": "Riyadh",
-    "addressRegion": "Riyadh Province",
-    "postalCode": "12891",
-    "addressCountry": "SA"
-  },
-  "taxID": "312602386700003",
-  "legalName": "Namrah Trading Company"
+  "identifier": [
+    {"@type": "PropertyValue", "name": "Commercial Registration", "value": "1009119360"},
+    {"@type": "PropertyValue", "name": "VAT Number", "value": "312602386700003"},
+    {"@type": "PropertyValue", "name": "Unified National Number", "value": "7042155528"}
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/namrah-trading-llc",
+    "https://wa.me/966503022438"
+  ]
 };
 
 export default function RootLayout({
@@ -82,6 +114,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta charSet="UTF-8" />
+        {/* Google Analytics 4 - replace with actual tracking ID */}
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-M2NY837NJ2"
@@ -96,6 +130,9 @@ export default function RootLayout({
             gtag('config', 'G-M2NY837NJ2');
           `}
         </Script>
+        {/* Google Tag Manager placeholder */}
+        {/* <Script id="gtm" strategy="afterInteractive">{`...`}</Script> */}
+        
         <Script
           id="organization-schema"
           type="application/ld+json"
@@ -106,6 +143,7 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-background text-foreground tracking-tight"
         suppressHydrationWarning
       >
+
         <GlassNavbar />
         
         <div className="flex-grow pt-24 md:pt-32">

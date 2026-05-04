@@ -1,11 +1,34 @@
 import React from "react";
 import { Metadata } from "next";
+import Script from "next/script";
 import { BookOpen, Calendar, ArrowRight } from "lucide-react";
 import NextImage from "next/image";
 
 export const metadata: Metadata = {
-  title: "Industry Insights | Namrah Trading LLC",
-  description: "Stay updated with the latest trends in Saudi Arabia's fleet, logistics, and industrial sectors.",
+  title: "Industrial & Logistics Insights | Saudi Arabia | Namrah Trading",
+  description: "Expert analysis on the Saudi industrial, logistics, and investment landscape. Stay updated on fleet leasing, MISA regulations, and Vision 2030 industrial trends.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/blog/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://namrahtradingllc.com/blog"
+    }
+  ]
 };
 
 const POSTS = [
@@ -94,6 +117,12 @@ const POSTS = [
 export default function BlogPage() {
   return (
     <main className="min-h-screen bg-background">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center">
         <div className="max-w-4xl mx-auto">
           <BookOpen size={48} className="text-gold mx-auto mb-6" />

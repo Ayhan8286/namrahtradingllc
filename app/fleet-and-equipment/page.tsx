@@ -1,10 +1,33 @@
 import React from "react";
 import { Metadata } from "next";
+import Script from "next/script";
 import { Car, Truck, Construction, ShieldCheck, Clock, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Fleet & Equipment Solutions | Namrah Trading LLC",
-  description: "Explore our comprehensive fleet leasing, rental, and trading solutions. We offer 700+ units of passenger cars, SUVs, pickups, and heavy machinery across Saudi Arabia.",
+  title: "Industrial Fleet & Equipment Solutions | Saudi Arabia | Namrah Trading",
+  description: "Comprehensive fleet leasing, rental, and trading for cars, SUVs, pickups, trucks, and heavy machinery in Saudi Arabia. 700+ units, fully maintained, Riyadh headquarters.",
+  alternates: {
+    canonical: "https://namrahtradingllc.com/fleet-and-equipment/",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://namrahtradingllc.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Fleet & Equipment",
+      "item": "https://namrahtradingllc.com/fleet-and-equipment"
+    }
+  ]
 };
 
 const CATEGORIES = [
@@ -19,6 +42,12 @@ const CATEGORIES = [
 export default function FleetPage() {
   return (
     <main className="min-h-screen bg-background">
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Hero */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center bg-white/5 border-b border-white/5">
         <div className="max-w-4xl mx-auto">
