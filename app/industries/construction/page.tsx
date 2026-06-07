@@ -1,48 +1,23 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Script from "next/script";
+import Image from "next/image";
 import { Building, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Construction as ConstructionIcon } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Construction Fleet Solutions in Saudi Arabia | Hilux, Excavators, Cranes",
-  description: "Fleet and equipment partner for Saudi construction companies and Vision 2030 contractors. Hilux fleets, dump trucks, excavators, cranes — leased, rented, or sourced. Site-ready delivery.",
-  alternates: {
-    canonical: "https://namrahtradingllc.com/industries/construction/",
-  },
-};
+export const metadata: Metadata = pageMeta(
+  "industries/construction",
+  "Construction Fleet Solutions in Saudi Arabia | Hilux, Excavators, Cranes",
+  "Fleet and equipment partner for Saudi construction companies and Vision 2030 contractors. Hilux fleets, dump trucks, excavators, cranes — leased, rented, or sourced. Site-ready delivery."
+);
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://namrahtradingllc.com"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Industries",
-      "item": "https://namrahtradingllc.com/industries"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Construction",
-      "item": "https://namrahtradingllc.com/industries/construction"
-    }
-  ]
-};
+
 
 export default function ConstructionIndustryPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <BreadcrumbSchema items={[{"name":"Industries","item":"industries"},{"name":"Construction","item":"industries/construction"}]} />
+      
 
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
@@ -83,7 +58,7 @@ export default function ConstructionIndustryPage() {
           </div>
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl z-0">
             <Image 
-              src="https://images.pexels.com/photos/159306/construction-site-build-construction-structure-159306.jpeg?auto=compress&cs=tinysrgb&w=1600" 
+              src="/assets/localized/construction-site-hero.jpg"
               alt="Construction Site" 
               fill
               priority

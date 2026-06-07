@@ -62,13 +62,11 @@ const MISA_STEPS = [
 export default function ForeignInvestorPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
-      <Script
-        id="breadcrumb-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Script
-        id="service-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
@@ -129,7 +127,7 @@ export default function ForeignInvestorPage() {
           </div>
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
             <Image 
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" 
+              src="/assets/localized/foreign-investor-services-hero.jpg" 
               alt="Corporate Riyadh" 
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

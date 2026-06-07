@@ -1,16 +1,20 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import Image from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Landmark, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Gavel } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Government & Statutory Solutions | Namrah Trading LLC",
-  description: "Compliant fleet leasing and asset procurement for Saudi Arabian government bodies and statutory organizations. Fully aligned with local procurement regulations.",
-};
+export const metadata: Metadata = pageMeta(
+  "industries/government",
+  "Government & Statutory Solutions",
+  "Compliant fleet leasing and asset procurement for Saudi Arabian government bodies and statutory organizations. Fully aligned with local procurement regulations."
+);
 
 export default function GovernmentIndustryPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Industries","item":"industries"},{"name":"Government","item":"industries/government"}]} />
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
         <div className="max-w-4xl mx-auto">
@@ -30,7 +34,7 @@ export default function GovernmentIndustryPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl z-0">
             <Image 
-              src="https://images.pexels.com/photos/2044434/pexels-photo-2044434.jpeg?auto=compress&cs=tinysrgb&w=1600" 
+              src="/assets/localized/government-fleet-hero.jpg"
               alt="Official Architecture" 
               fill
               priority

@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import Script from "next/script";
 import { HomeClient } from "@/components/HomeClient";
 
 export const metadata: Metadata = {
@@ -68,13 +67,11 @@ const localBusinessSchema = {
 export default function Home() {
   return (
     <>
-      <Script
-        id="breadcrumb-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Script
-        id="local-business-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />

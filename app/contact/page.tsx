@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import { Metadata } from "next";
-import Script from "next/script";
 import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck } from "lucide-react";
 import { ContactSection } from "@/components/ContactSection";
 
@@ -64,13 +63,11 @@ const localBusinessSchema = {
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-background">
-      <Script
-        id="breadcrumb-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Script
-        id="localbusiness-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />

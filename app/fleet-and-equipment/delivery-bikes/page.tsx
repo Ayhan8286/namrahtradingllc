@@ -1,19 +1,23 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import NextImage from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Bike, ShieldCheck, CheckCircle2, MessageCircle } from "lucide-react";
 import { inventoryData } from "@/components/inventory-data";
 
-export const metadata: Metadata = {
-  title: "Delivery Bikes (Keeta) | Namrah Trading LLC",
-  description: "Official Keeta urban delivery bikes for last-mile logistics in the GCC. Specialized fleet leasing and rental for delivery operators in UAE and Saudi Arabia.",
-};
+export const metadata: Metadata = pageMeta(
+  "fleet-and-equipment/delivery-bikes",
+  "Delivery Bikes (Keeta)",
+  "Official Keeta urban delivery bikes for last-mile logistics in the GCC. Specialized fleet leasing and rental for delivery operators in UAE and Saudi Arabia."
+);
 
 export default function DeliveryBikesPage() {
   const bikes = inventoryData.filter(item => item.category === "Bikes");
 
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Fleet & Equipment","item":"fleet-and-equipment"},{"name":"Delivery Bikes","item":"fleet-and-equipment/delivery-bikes"}]} />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 bg-white/5">
         <div className="max-w-4xl mx-auto">

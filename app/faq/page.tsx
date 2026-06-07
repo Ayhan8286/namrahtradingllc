@@ -1,15 +1,13 @@
 import React from "react";
 import { Metadata } from "next";
-import Script from "next/script";
+import { pageMeta } from "@/lib/metadata";
 import { HelpCircle, ChevronDown } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Saudi Fleet & Investment FAQ | Namrah Trading LLC",
-  description: "Find answers to common questions about industrial fleet leasing, heavy machinery trading, MISA investment advisory, and Saudi commercial compliance.",
-  alternates: {
-    canonical: "https://namrahtradingllc.com/faq/",
-  },
-};
+export const metadata: Metadata = pageMeta(
+  "faq",
+  "Saudi Fleet & Investment FAQ",
+  "Find answers to common questions about industrial fleet leasing, heavy machinery trading, MISA investment advisory, and Saudi commercial compliance."
+);
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -91,13 +89,11 @@ const FAQS = [
 export default function FAQPage() {
   return (
     <main className="min-h-screen bg-background">
-      <Script
-        id="breadcrumb-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Script
-        id="faq-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />

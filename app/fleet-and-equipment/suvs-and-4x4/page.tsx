@@ -1,19 +1,23 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import NextImage from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Zap, ShieldCheck, CheckCircle2, MessageCircle } from "lucide-react";
 import { inventoryData } from "@/components/inventory-data";
 
-export const metadata: Metadata = {
-  title: "SUVs & 4x4 | Namrah Trading LLC",
-  description: "B2B SUV and off-road vehicle procurement in Saudi Arabia. From Land Cruisers and Patrols to luxury Range Rovers, we supply the GCC's preferred 4x4s.",
-};
+export const metadata: Metadata = pageMeta(
+  "fleet-and-equipment/suvs-and-4x4",
+  "SUVs & 4x4",
+  "B2B SUV and off-road vehicle procurement in Saudi Arabia. From Land Cruisers and Patrols to luxury Range Rovers, we supply the GCC's preferred 4x4s."
+);
 
 export default function SUVsPage() {
   const suvs = inventoryData.filter(item => item.category === "SUVs");
 
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Fleet & Equipment","item":"fleet-and-equipment"},{"name":"SUVs & 4x4","item":"fleet-and-equipment/suvs-and-4x4"}]} />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 bg-white/5">
         <div className="max-w-4xl mx-auto">

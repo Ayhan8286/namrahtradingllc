@@ -47,8 +47,7 @@ const TRADING_FEATURES = [
 export default function BuySellPage() {
   return (
     <main className="min-h-screen bg-background">
-      <Script
-        id="breadcrumb-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
@@ -57,7 +56,7 @@ export default function BuySellPage() {
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden min-h-[500px] flex items-center justify-center">
         <div className="absolute inset-0 z-0">
           <NextImage 
-            src="https://images.pexels.com/photos/1010079/pexels-photo-1010079.jpeg?auto=compress&cs=tinysrgb&w=1600" 
+            src="/assets/localized/logistics-background.jpg" 
             alt="Logistics Background" 
             fill
             priority
@@ -119,7 +118,7 @@ export default function BuySellPage() {
           </div>
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
             <NextImage 
-              src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=2070&auto=format&fit=crop" 
+              src="/assets/localized/truck-logistics.jpg" 
               alt="Truck Logistics" 
               fill
               className="object-cover"

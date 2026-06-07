@@ -1,12 +1,15 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import Image from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Building2, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, MapPin } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Commercial Real Estate (REGA) | Namrah Trading LLC",
-  description: "REGA-licensed commercial real estate services in Saudi Arabia. We specialize in industrial land, warehouses, and office spaces for corporate clients in Riyadh.",
-};
+export const metadata: Metadata = pageMeta(
+  "investment-services/commercial-real-estate",
+  "Commercial Real Estate (REGA)",
+  "REGA-licensed commercial real estate services in Saudi Arabia. We specialize in industrial land, warehouses, and office spaces for corporate clients in Riyadh."
+);
 
 const REGA_FEATURES = [
   { title: "REGA Licensed", desc: "Authorized by the Real Estate General Authority for brokerage and property management.", icon: ShieldCheck },
@@ -18,6 +21,7 @@ const REGA_FEATURES = [
 export default function CommercialREPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Investment Services","item":"investment-services"},{"name":"Commercial Real Estate","item":"investment-services/commercial-real-estate"}]} />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
@@ -51,7 +55,7 @@ export default function CommercialREPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
             <Image 
-              src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop" 
+              src="/assets/localized/commercial-real-estate-hero.jpg"
               alt="Industrial Warehouse" 
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

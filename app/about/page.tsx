@@ -1,42 +1,23 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Script from "next/script";
+import Image from "next/image";
 import { Building2, ShieldCheck, TrendingUp, Users } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "About Namrah Trading LLC | Saudi Arabia's Integrated Fleet & Investment Partner",
-  description: "Riyadh-based Saudi LLC with SAR 30M capital, 700+ vehicle fleet, dual-licensed for trading and transport. Discover Namrah's commitment to compliance, growth, and Vision 2030 partnership.",
-  alternates: {
-    canonical: "https://namrahtradingllc.com/about/",
-  },
-};
+export const metadata: Metadata = pageMeta(
+  "about",
+  "About Namrah Trading LLC | Saudi Arabia's Integrated Fleet & Investment Partner",
+  "Riyadh-based Saudi LLC with SAR 30M capital, 700+ vehicle fleet, dual-licensed for trading and transport. Discover Namrah's commitment to compliance, growth, and Vision 2030 partnership."
+);
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://namrahtradingllc.com"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "About",
-      "item": "https://namrahtradingllc.com/about"
-    }
-  ]
-};
+
 
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-background">
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <BreadcrumbSchema items={[{"name":"About","item":"about"}]} />
+      
 
       {/* Hero Section */}
       <section className="relative py-20 md:py-32 overflow-hidden">

@@ -1,52 +1,33 @@
 import React from "react";
 import { Metadata } from "next";
-import Script from "next/script";
 import NextImage from "next/image";
 import { ShieldCheck, FileText, Download, Building2, Landmark, CheckCircle2 } from "lucide-react";
+import { NAMRAH_TRADING, GULF_NAMRAH_TRANSPORT, REGISTERED_ADDRESS } from "@/lib/constants";
+import { pageMeta } from "@/lib/metadata";
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 
-export const metadata: Metadata = {
-  title: "Verified Saudi Credentials | Namrah Trading LLC | Riyadh",
-  description: "View the official licenses and verified corporate credentials of Namrah Trading LLC and Gulf Namrah Transport Co. SAR 30M capital, fully compliant Saudi entity.",
-  alternates: {
-    canonical: "https://namrahtradingllc.com/credentials/",
-  },
-};
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://namrahtradingllc.com"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Credentials",
-      "item": "https://namrahtradingllc.com/credentials"
-    }
-  ]
-};
+export const metadata: Metadata = pageMeta(
+  "credentials",
+  "Verified Saudi Credentials",
+  "View the official licenses and verified corporate credentials of Namrah Trading LLC and Gulf Namrah Transport Co. SAR 30M capital, fully compliant Saudi entity."
+);
 
 export default function CredentialsPage() {
   const credentials = [
     {
       title: "Namrah Trading Company",
       details: [
-        { label: "Commercial Registration", value: "1009119360" },
-        { label: "Unified Number", value: "7027157813" },
-        { label: "VAT Registration", value: "312602386700003" },
-        { label: "Registered Capital", value: "SAR 30,000,000" },
+        { label: "Commercial Registration", value: NAMRAH_TRADING.crNumber },
+        { label: "Unified Number", value: NAMRAH_TRADING.unifiedNationalNumber },
+        { label: "VAT Registration", value: NAMRAH_TRADING.vatNumber },
+        { label: "Registered Capital", value: NAMRAH_TRADING.registeredCapital },
       ],
       icon: Building2,
     },
     {
       title: "Gulf Namrah Transport Co.",
       details: [
-        { label: "Unified Number", value: "7042392998" },
+        { label: "Unified Number", value: GULF_NAMRAH_TRANSPORT.unifiedNationalNumber },
         { label: "Entity Type", value: "Limited Liability Company" },
         { label: "Status", value: "Fully Operational" },
         { label: "Jurisdiction", value: "Kingdom of Saudi Arabia" },
@@ -56,7 +37,7 @@ export default function CredentialsPage() {
   ];
 
   const licenses = [
-    { name: "CR (Commercial Registration)", authority: "Ministry of Commerce", id: "1009119360" },
+    { name: "CR (Commercial Registration)", authority: "Ministry of Commerce", id: NAMRAH_TRADING.crNumber },
     { name: "MISA License", authority: "Ministry of Investment", status: "Active" },
     { name: "REGA License", authority: "Real Estate General Authority", status: "Active" },
     { name: "Transport License", authority: "Ministry of Transport", status: "Verified" },
@@ -64,17 +45,14 @@ export default function CredentialsPage() {
 
   return (
     <main className="min-h-screen bg-background pb-20">
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <BreadcrumbSchema items={[{ name: "Credentials", item: "credentials" }]} />
+
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center">
         <div className="max-w-4xl mx-auto">
           <ShieldCheck size={48} className="text-gold mx-auto mb-6" />
-          <p className="font-display font-semibold text-gold tracking-widest text-xs uppercase mb-4">Verification</p>
-          <h1 className="font-display font-extrabold text-4xl md:text-7xl mb-8 leading-tight">
+          <p className="font-display font-bold text-gold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-4">Verification</p>
+          <h1 className="font-display font-black text-3xl md:text-5xl lg:text-6xl leading-[1.1] mb-8 uppercase tracking-tight md:tracking-tighter">
             Verified <br />
             <span className="text-gold-gradient">Saudi Credentials</span>
           </h1>
@@ -86,23 +64,23 @@ export default function CredentialsPage() {
 
       {/* QR Code Section */}
       <section className="px-6 mb-20 md:mb-40">
-        <div className="max-w-4xl mx-auto glass-surface rounded-[40px] p-8 md:p-16 border border-white/10 flex flex-col md:flex-row items-center gap-12 text-center md:text-left">
-          <div className="relative w-48 h-48 md:w-64 md:h-64 bg-white p-4 rounded-3xl shrink-0 shadow-2xl">
+        <div className="max-w-4xl mx-auto glass-surface rounded-none p-8 md:p-16 border border-white/10 flex flex-col md:flex-row items-center gap-12 text-center md:text-left">
+          <div className="relative w-48 h-48 md:w-64 md:h-64 bg-white p-4 rounded-none shrink-0 shadow-2xl">
             <NextImage 
               src="/assets/mc-verification-qr.png" 
-              alt="Ministry of Commerce Verification QR Code for Namrah Trading" 
+              alt={`Ministry of Commerce Verification QR Code for Namrah Trading - CR ${NAMRAH_TRADING.crNumber}`} 
               fill
               className="object-contain p-4"
             />
           </div>
           <div>
-            <h2 className="font-display font-bold text-2xl md:text-3xl mb-4">Ministry of Commerce <br /><span className="text-gold">Live Verification</span></h2>
+            <h2 className="font-display font-black text-2xl md:text-3xl mb-4 uppercase tracking-tight leading-[1.1]">Ministry of Commerce <br /><span className="text-gold-gradient">Live Verification</span></h2>
             <p className="text-foreground/60 text-sm md:text-base leading-relaxed mb-8">
               Scan the official QR code to verify the current status of Namrah Trading Co. directly with the Saudi Ministry of Commerce. This QR confirms our active standing, registered address, and official leadership.
             </p>
             <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-              <span className="px-4 py-2 rounded-full bg-gold/10 text-gold text-xs font-bold uppercase tracking-widest">Active Standing</span>
-              <span className="px-4 py-2 rounded-full bg-gold/10 text-gold text-xs font-bold uppercase tracking-widest">Verified Address</span>
+              <span className="px-4 py-2 rounded-none bg-gold/10 text-gold text-xs font-bold uppercase tracking-widest">Active Standing</span>
+              <span className="px-4 py-2 rounded-none bg-gold/10 text-gold text-xs font-bold uppercase tracking-widest">Verified Address</span>
             </div>
           </div>
         </div>
@@ -113,7 +91,7 @@ export default function CredentialsPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {credentials.map((entity) => (
-              <div key={entity.title} className="glass-surface p-8 md:p-12 rounded-[32px] border border-white/5 relative overflow-hidden group">
+              <div key={entity.title} className="glass-surface p-8 md:p-12 rounded-none border border-gold/15 relative overflow-hidden group">
                 <entity.icon className="text-gold mb-8 opacity-20 group-hover:opacity-100 transition-opacity" size={40} />
                 <h3 className="font-display font-black text-2xl md:text-3xl mb-10">{entity.title}</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -137,7 +115,7 @@ export default function CredentialsPage() {
           <h2 className="font-display font-black text-3xl mb-12 text-center md:text-left">Statutory <span className="text-gold">Licenses</span></h2>
           <div className="space-y-4">
             {licenses.map((license) => (
-              <div key={license.name} className="flex flex-col md:flex-row md:items-center justify-between p-6 md:p-8 rounded-2xl glass-surface border border-white/5 hover:border-gold/20 transition-all">
+              <div key={license.name} className="flex flex-col md:flex-row md:items-center justify-between p-6 md:p-8 rounded-none glass-surface border border-gold/10 hover:border-gold/30 transition-all">
                 <div>
                   <h4 className="font-display font-bold text-xl text-white mb-1">{license.name}</h4>
                   <p className="text-xs text-foreground/40 font-bold uppercase tracking-widest">{license.authority}</p>
@@ -164,12 +142,12 @@ export default function CredentialsPage() {
             Our full legal documentation package including CR copies, IBAN letters, and VAT certificates is available for review by qualified corporate partners and government agencies.
           </p>
           <div className="flex flex-col md:flex-row gap-6 justify-center">
-            <button className="flex items-center justify-center gap-3 glass-surface px-8 py-4 rounded-xl font-bold text-sm border border-white/10 hover:bg-white/5 transition-all">
+            <button className="flex items-center justify-center gap-3 btn-premium-outline px-8 py-4 rounded-none font-bold text-sm border border-gold/25">
               <Download size={18} /> Request Legal Pack
             </button>
             <a 
               href="https://wa.me/966503022438" 
-              className="flex items-center justify-center gap-3 bg-gold text-background px-8 py-4 rounded-xl font-bold text-sm hover:bg-gold-light transition-all"
+              className="flex items-center justify-center gap-3 btn-premium-solid px-8 py-4 rounded-none font-bold text-sm"
             >
               Verify via WhatsApp
             </a>

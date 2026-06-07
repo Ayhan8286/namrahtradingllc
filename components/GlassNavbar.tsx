@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -63,18 +62,44 @@ export const GlassNavbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 w-full z-[100] px-4 md:px-6 py-4">
-      <motion.div 
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="max-w-[1400px] mx-auto glass-surface rounded-2xl px-4 md:px-8 py-3 flex items-center justify-between !overflow-visible"
+    <nav className="fixed top-0 w-full z-[100] bg-black/90 border-b border-white/10 backdrop-blur-md px-4 md:px-12 py-3 xl:py-4">
+      <div 
+        className="max-w-[1400px] mx-auto flex flex-col xl:gap-3 !overflow-visible"
       >
-        <Link href="/" className="font-display font-bold text-lg md:text-xl tracking-tight text-foreground hover:text-gold transition-colors whitespace-nowrap">
-          NAMRAH <span className="text-gold">TRADING</span> LLC
-        </Link>
+        {/* Top Row: Logo & Desktop Tools OR Mobile Hamburger */}
+        <div className="flex items-center justify-between w-full">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 font-display font-black text-sm sm:text-lg md:text-xl tracking-tighter text-foreground hover:text-gold transition-colors whitespace-nowrap uppercase min-w-0 flex-shrink pr-4">
+            <img src="/assets/logo.png" alt="Namrah Trading Logo" className="h-5 sm:h-7 w-auto object-contain flex-shrink-0" />
+            <span className="truncate">NAMRAH <span className="text-gold">TRADING</span> <span className="hidden sm:inline">LLC</span></span>
+          </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-foreground/80">
+          {/* Desktop Right Tools */}
+          <div className="hidden xl:flex items-center gap-6">
+            <span className="text-xs font-bold text-white/50 cursor-pointer hover:text-white transition-colors">EN / العربية</span>
+            <a 
+              href="https://wa.me/966503022438"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 btn-premium-solid px-4 py-2 font-display font-bold text-xs hover:bg-gold-light transition-all active:scale-95"
+            >
+              <Phone size={16} />
+              <span>+966 50 302 2438</span>
+            </a>
+          </div>
+
+          {/* Mobile Hamburger */}
+          <div className="xl:hidden flex items-center gap-2 sm:gap-4 flex-shrink-0 relative z-10">
+            <a href="https://wa.me/966503022438" className="text-gold p-2 hover:text-white transition-colors">
+              <Phone size={20} />
+            </a>
+            <button className="text-foreground p-2 hover:text-gold transition-colors cursor-pointer" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop Second Row: Navigation Links */}
+        <div className="hidden xl:flex items-center justify-start gap-6 2xl:gap-8 border-t border-white/5 pt-3 mt-1 text-[11px] 2xl:text-xs font-bold tracking-widest text-white/90 uppercase">
           {NAV_LINKS.map((link) => (
             <div key={link.name} className="relative group">
               <Link 
@@ -90,13 +115,13 @@ export const GlassNavbar = () => {
               
               {link.dropdown && (
                 <div className="absolute top-full left-0 pt-2 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200">
-                  <div className="glass-surface bg-dark-surface/95 border border-white/10 rounded-xl p-2 min-w-[240px] flex flex-col gap-1 shadow-2xl backdrop-blur-xl">
+                  <div className="glass-surface bg-black border border-white/10 rounded-none p-3 min-w-[240px] flex flex-col gap-1 shadow-[0_25px_60px_rgba(0,0,0,0.95)]">
                     {link.dropdown.map((subItem) => (
                       <Link 
                         key={subItem.name}
                         href={subItem.href}
                         className={clsx(
-                          "px-4 py-2 rounded-lg hover:bg-white/5 transition-colors text-sm",
+                          "px-4 py-2 rounded-none hover:bg-white/5 transition-colors text-xs font-bold uppercase tracking-wider",
                           pathname === subItem.href ? "text-gold bg-white/5" : "text-white/80"
                         )}
                       >
@@ -108,93 +133,63 @@ export const GlassNavbar = () => {
               )}
             </div>
           ))}
-          
-          <div className="flex items-center gap-4 ml-4 pl-4 border-l border-white/10">
-            <span className="text-xs font-bold text-white/50 cursor-pointer hover:text-white transition-colors">EN / العربية</span>
-            <a 
-              href="https://wa.me/966503022438"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-gold text-background px-4 py-2 rounded-lg font-display font-bold text-sm hover:bg-gold-light transition-all active:scale-95"
-            >
-              <Phone size={16} />
-              <span className="hidden xl:inline">+966 50 302 2438</span>
-            </a>
-          </div>
         </div>
-
-        {/* Mobile Hamburger */}
-        <div className="lg:hidden flex items-center gap-4">
-          <a href="https://wa.me/966503022438" className="text-gold p-2">
-            <Phone size={20} />
-          </a>
-          <button className="text-foreground" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </motion.div>
+      </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden mt-4 glass-surface bg-dark-surface/95 backdrop-blur-2xl rounded-2xl overflow-hidden border border-white/10 shadow-2xl origin-top"
-          >
-            <div className="p-6 flex flex-col gap-4 font-display max-h-[70vh] overflow-y-auto">
-              {NAV_LINKS.map((link) => (
-                <div key={link.name} className="flex flex-col border-b border-white/5 pb-4 last:border-0 last:pb-0">
-                  <div className="flex items-center justify-between">
-                    <Link 
-                      href={link.href} 
-                      onClick={() => !link.dropdown && setIsOpen(false)}
-                      className={clsx(
-                        "text-lg font-bold",
-                        pathname === link.href ? "text-gold" : "text-white"
-                      )}
-                    >
-                      {link.name}
-                    </Link>
-                    {link.dropdown && (
-                      <button onClick={() => toggleDropdown(link.name)} className="p-2 -mr-2 text-white/50">
-                        <ChevronDown size={20} className={clsx("transition-transform", openDropdown === link.name ? "rotate-180" : "")} />
-                      </button>
+      {isOpen && (
+        <div 
+          className="xl:hidden mt-4 glass-surface bg-black border border-white/10 rounded-none overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.9)] origin-top"
+        >
+          <div className="p-6 flex flex-col gap-4 font-display max-h-[70vh] overflow-y-auto">
+            {NAV_LINKS.map((link) => (
+              <div key={link.name} className="flex flex-col border-b border-white/5 pb-4 last:border-0 last:pb-0">
+                <div className="flex items-center justify-between">
+                  <Link 
+                    href={link.href} 
+                    onClick={() => !link.dropdown && setIsOpen(false)}
+                    className={clsx(
+                      "text-lg font-bold uppercase tracking-wider",
+                      pathname === link.href ? "text-gold" : "text-white"
                     )}
-                  </div>
-                  
-                  {link.dropdown && openDropdown === link.name && (
-                    <motion.div 
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      className="flex flex-col gap-3 mt-4 pl-4 border-l-2 border-gold/30"
-                    >
-                      {link.dropdown.map((subItem) => (
-                        <Link 
-                          key={subItem.name}
-                          href={subItem.href}
-                          onClick={() => setIsOpen(false)}
-                          className={clsx(
-                            "text-sm font-medium",
-                            pathname === subItem.href ? "text-gold" : "text-white/70"
-                          )}
-                        >
-                          {subItem.name}
-                        </Link>
-                      ))}
-                    </motion.div>
+                  >
+                    {link.name}
+                  </Link>
+                  {link.dropdown && (
+                    <button onClick={() => toggleDropdown(link.name)} className="p-2 -mr-2 text-white/50">
+                      <ChevronDown size={20} className={clsx("transition-transform", openDropdown === link.name ? "rotate-180" : "")} />
+                    </button>
                   )}
                 </div>
-              ))}
-              <div className="flex items-center justify-between pt-4">
-                <span className="text-sm font-bold text-white/50">Language</span>
-                <span className="text-sm font-bold text-white cursor-pointer">English / العربية</span>
+                
+                {link.dropdown && openDropdown === link.name && (
+                  <div 
+                    className="flex flex-col gap-3 mt-4 pl-4 border-l border-white/20"
+                  >
+                    {link.dropdown.map((subItem) => (
+                      <Link 
+                        key={subItem.name}
+                        href={subItem.href}
+                        onClick={() => setIsOpen(false)}
+                        className={clsx(
+                          "text-sm font-semibold uppercase tracking-wider",
+                          pathname === subItem.href ? "text-gold" : "text-white/70"
+                        )}
+                      >
+                        {subItem.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
+            ))}
+            <div className="flex items-center justify-between pt-4">
+              <span className="text-sm font-bold text-white/50 uppercase tracking-wider">Language</span>
+              <span className="text-sm font-bold text-white cursor-pointer uppercase tracking-wider">English / العربية</span>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };

@@ -1,15 +1,19 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Briefcase, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, TrendingUp } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Buy an Existing Business | Namrah Trading LLC",
-  description: "Acquisition and M&A advisory for foreign and local investors looking to buy operational businesses in Saudi Arabia. Professional brokerage and due diligence.",
-};
+export const metadata: Metadata = pageMeta(
+  "investment-services/buy-existing-business",
+  "Buy an Existing Business",
+  "Acquisition and M&A advisory for foreign and local investors looking to buy operational businesses in Saudi Arabia. Professional brokerage and due diligence."
+);
 
 export default function BuyBusinessPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Investment Services","item":"investment-services"},{"name":"Buy Existing Business","item":"investment-services/buy-existing-business"}]} />
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
         <div className="max-w-4xl mx-auto">

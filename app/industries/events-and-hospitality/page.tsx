@@ -1,16 +1,20 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import Image from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { PartyPopper, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, UserCheck } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Events & Hospitality Solutions | Namrah Trading LLC",
-  description: "Premium VIP shuttle fleets and specialized logistics for the Saudi events and hospitality sector. From Riyadh Season support to hotel executive transport.",
-};
+export const metadata: Metadata = pageMeta(
+  "industries/events-and-hospitality",
+  "Events & Hospitality Solutions",
+  "Premium VIP shuttle fleets and specialized logistics for the Saudi events and hospitality sector. From Riyadh Season support to hotel executive transport."
+);
 
 export default function EventsIndustryPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Industries","item":"industries"},{"name":"Events & Hospitality","item":"industries/events-and-hospitality"}]} />
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
         <div className="max-w-4xl mx-auto">
@@ -50,7 +54,7 @@ export default function EventsIndustryPage() {
           </div>
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl z-0">
             <Image 
-              src="https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1600" 
+              src="/assets/localized/events-hospitality-hero.jpg"
               alt="Luxury Event" 
               fill
               priority

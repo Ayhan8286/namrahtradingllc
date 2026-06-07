@@ -1,19 +1,23 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import NextImage from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Construction, ShieldCheck, CheckCircle2, MessageCircle } from "lucide-react";
 import { inventoryData } from "@/components/inventory-data";
 
-export const metadata: Metadata = {
-  title: "Heavy Machinery & Construction Equipment | Namrah Trading LLC",
-  description: "B2B heavy machinery procurement and leasing in Saudi Arabia. Supplying CAT, Komatsu, JCB, and Liebherr equipment for Saudi giga-projects.",
-};
+export const metadata: Metadata = pageMeta(
+  "fleet-and-equipment/heavy-machinery",
+  "Heavy Machinery & Construction Equipment",
+  "B2B heavy machinery procurement and leasing in Saudi Arabia. Supplying CAT, Komatsu, JCB, and Liebherr equipment for Saudi giga-projects."
+);
 
 export default function HeavyMachineryPage() {
   const machinery = inventoryData.filter(item => item.category === "Heavy Machinery");
 
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Fleet & Equipment","item":"fleet-and-equipment"},{"name":"Heavy Machinery","item":"fleet-and-equipment/heavy-machinery"}]} />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 bg-white/5">
         <div className="max-w-4xl mx-auto">

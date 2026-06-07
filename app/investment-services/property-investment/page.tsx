@@ -1,15 +1,19 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Landmark, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, TrendingUp } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Property Investment Advisory | Namrah Trading LLC",
-  description: "REGA-licensed property investment advisory in Saudi Arabia. We help corporate and private investors build high-yield real estate portfolios in the Kingdom.",
-};
+export const metadata: Metadata = pageMeta(
+  "investment-services/property-investment",
+  "Property Investment Advisory",
+  "REGA-licensed property investment advisory in Saudi Arabia. We help corporate and private investors build high-yield real estate portfolios in the Kingdom."
+);
 
 export default function PropertyInvestmentPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Investment Services","item":"investment-services"},{"name":"Property Investment","item":"investment-services/property-investment"}]} />
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
         <div className="max-w-4xl mx-auto">

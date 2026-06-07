@@ -32,8 +32,7 @@ const breadcrumbSchema = {
 export default function FounderPage() {
   return (
     <main className="min-h-screen bg-background">
-      <Script
-        id="breadcrumb-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
@@ -60,7 +59,7 @@ export default function FounderPage() {
           <div className="flex flex-col md:flex-row gap-10 items-start">
             <div className="relative w-full md:w-80 h-96 rounded-3xl overflow-hidden glass-surface border border-white/10 shrink-0">
               <NextImage 
-                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" 
+                src="/assets/localized/founder-hero.jpg"
                 alt="Muhammad Shahzad - Founder of Namrah Trading" 
                 fill
                 className="object-cover grayscale"
@@ -87,7 +86,7 @@ export default function FounderPage() {
           <div className="flex flex-col md:flex-row gap-10 items-start">
             <div className="relative w-full md:w-80 h-96 rounded-3xl overflow-hidden glass-surface border border-white/10 shrink-0">
               <NextImage 
-                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop" 
+                src="/assets/localized/founder-desk.jpg"
                 alt="Talha Javed - COO of Namrah Trading" 
                 fill
                 className="object-cover grayscale"

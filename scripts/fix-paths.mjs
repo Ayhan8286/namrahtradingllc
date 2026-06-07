@@ -37,13 +37,13 @@ walk(outDir, (filePath) => {
 
                 // Handle Home Page link
                 if (pathVal === '' || pathVal === '/') {
-                    return `${attr}="${prefix}index.html"`;
+                    return `${attr}="${prefix}"`;
                 }
 
                 // Handle Page Links (No extension, not _next)
                 if (attr === 'href' && !pathVal.includes('.') && !pathVal.startsWith('_next') && !pathVal.startsWith('assets') && !pathVal.startsWith('inventory')) {
                     const cleanPath = pathVal.endsWith('/') ? pathVal : pathVal + '/';
-                    return `${attr}="${prefix}${cleanPath}index.html"`;
+                    return `${attr}="${prefix}${cleanPath}"`;
                 }
 
                 // Standard Assets and everything else
@@ -90,42 +90,14 @@ walk(outDir, (filePath) => {
     }
 });
 
-// Create .htaccess for MIME types
-const htaccessContent = `
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
-  
-  # Ensure index.html is served for directories
-  DirectoryIndex index.html
-  
-  # Optional: Remove .html extension from URLs (if the user wants clean URLs)
-  # RewriteCond %{REQUEST_FILENAME} !-d
-  # RewriteCond %{REQUEST_FILENAME}\.html -f
-  # RewriteRule ^(.*)$ $1.html [L]
-</IfModule>
-
-# Correct MIME types for modern image formats
-<IfModule mod_mime.c>
-  AddType image/webp .webp
-  AddType image/avif .avif
-  AddType font/woff2 .woff2
-</IfModule>
-
-# Cache static assets
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresDefault "access plus 1 month"
-  ExpiresByType image/x-icon "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/avif "access plus 1 year"
-  ExpiresByType text/css "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
-</IfModule>
-`;
-
-fs.writeFileSync(path.join(outDir, '.htaccess'), htaccessContent);
+// Copy .htaccess from public/ to outDir to prevent regex corruption from string interpolation
+const htaccessSrc = path.join(__dirname, '../public/.htaccess');
+const htaccessDst = path.join(outDir, '.htaccess');
+if (fs.existsSync(htaccessSrc)) {
+    fs.copyFileSync(htaccessSrc, htaccessDst);
+    console.log('Successfully copied .htaccess from public/ to', outDir);
+} else {
+    console.error('Error: public/.htaccess not found!');
+}
 
 console.log('Path fixing and .htaccess creation complete!');

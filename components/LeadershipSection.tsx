@@ -2,7 +2,6 @@
 
 import React from "react";
 import NextImage from "next/image";
-import { motion } from "framer-motion";
 import { ShieldCheck, Quote } from "lucide-react";
 
 export const LeadershipSection = () => {
@@ -10,14 +9,12 @@ export const LeadershipSection = () => {
     {
       name: "Muhammad Shahzad",
       title: "Founder & Managing Director",
-      image: "/owner.jpg",
-      delay: 0
+      image: "/owner.jpg"
     },
     {
       name: "Talha Javed",
       title: "Chief Executive Officer",
-      image: "/ceo.png",
-      delay: 0.2
+      image: "/ceo.png"
     }
   ];
 
@@ -39,15 +36,12 @@ export const LeadershipSection = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-2 gap-4 md:gap-20 lg:gap-32">
           {leaders.map((leader, i) => (
-            <motion.div 
+            <div 
               key={leader.name}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: leader.delay }}
               className="group max-w-[420px] mx-auto w-full"
             >
               <div className="relative mb-8">
-                <div className="relative z-10 rounded-2xl md:rounded-[40px] overflow-hidden border border-white/10 shadow-2xl aspect-[4/5]">
+                <div className="relative z-10 rounded-none overflow-hidden border border-white/10 shadow-2xl aspect-[4/5]">
                   <NextImage 
                     src={leader.image} 
                     alt={`${leader.name} - ${leader.title}`} 
@@ -71,7 +65,7 @@ export const LeadershipSection = () => {
                   {leader.title}
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

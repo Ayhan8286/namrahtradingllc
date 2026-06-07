@@ -1,16 +1,20 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import Image from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Globe, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Building2 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Foreign Business Solutions | Namrah Trading LLC",
-  description: "Specialized market entry and localized fleet management for international firms expanding into Saudi Arabia. Compliant, MISA-authorized advisory.",
-};
+export const metadata: Metadata = pageMeta(
+  "industries/foreign-businesses",
+  "Foreign Business Solutions",
+  "Specialized market entry and localized fleet management for international firms expanding into Saudi Arabia. Compliant, MISA-authorized advisory."
+);
 
 export default function ForeignBusinessIndustryPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Industries","item":"industries"},{"name":"Foreign Businesses","item":"industries/foreign-businesses"}]} />
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />
         <div className="max-w-4xl mx-auto">
@@ -30,7 +34,7 @@ export default function ForeignBusinessIndustryPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative h-[500px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl">
             <Image 
-              src="https://images.unsplash.com/photo-1577412647305-991150c7d163?q=80&w=2070&auto=format&fit=crop" 
+              src="/assets/localized/foreign-businesses-hero.jpg"
               alt="International Meeting" 
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

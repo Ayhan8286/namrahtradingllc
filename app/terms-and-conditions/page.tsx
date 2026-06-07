@@ -1,14 +1,18 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | Namrah Trading LLC",
-  description: "Standard commercial terms and conditions for fleet leasing, trading, and investment services.",
-};
+export const metadata: Metadata = pageMeta(
+  "terms-and-conditions",
+  "Terms & Conditions",
+  "Standard commercial terms and conditions for fleet leasing, trading, and investment services."
+);
 
 export default function TermsPage() {
   return (
     <main className="min-h-screen bg-background">
+      <BreadcrumbSchema items={[{"name":"Terms & Conditions","item":"terms-and-conditions"}]} />
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6">
         <div className="max-w-4xl mx-auto">
           <h1 className="font-display font-extrabold text-4xl md:text-6xl mb-12">Terms & <span className="text-gold">Conditions</span></h1>

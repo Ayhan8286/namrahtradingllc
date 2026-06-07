@@ -1,12 +1,15 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import NextImage from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Clock, MapPin, ShieldCheck, Truck, CheckCircle2, ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Short-Term Fleet Rental | Namrah Trading LLC",
-  description: "Flexible, short-term vehicle and machinery rental for projects and logistics peak demand in Saudi Arabia. GCC-spec fleet ready for immediate deployment.",
-};
+export const metadata: Metadata = pageMeta(
+  "fleet-and-equipment/rental",
+  "Short-Term Fleet Rental",
+  "Flexible, short-term vehicle and machinery rental for projects and logistics peak demand in Saudi Arabia. GCC-spec fleet ready for immediate deployment."
+);
 
 const RENTAL_TYPES = [
   { title: "Project Based", desc: "Rental durations matched to your specific contract timeline, from 1 to 11 months.", icon: Clock },
@@ -18,12 +21,13 @@ const RENTAL_TYPES = [
 export default function RentalPage() {
   return (
     <main className="min-h-screen bg-background">
+      <BreadcrumbSchema items={[{"name":"Fleet & Equipment","item":"fleet-and-equipment"},{"name":"Rental","item":"fleet-and-equipment/rental"}]} />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden min-h-[500px] flex items-center justify-center">
         {/* Background Layer */}
         <div className="absolute inset-0 z-0">
           <NextImage 
-            src="https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&cs=tinysrgb&w=1600" 
+            src="/assets/localized/construction-pickup-fleet.jpg"
             alt="Fleet Background" 
             fill
             priority
@@ -67,7 +71,7 @@ export default function RentalPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="relative h-[600px] rounded-[40px] overflow-hidden glass-surface border border-white/10 shadow-2xl z-0">
               <NextImage 
-                src="https://images.pexels.com/photos/1117452/pexels-photo-1117452.jpeg?auto=compress&cs=tinysrgb&w=1260" 
+                src="/assets/localized/vehicle-registration-guide.jpg"
                 alt="Construction Site Fleet" 
                 fill
                 className="object-cover"

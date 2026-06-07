@@ -1,11 +1,14 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Building, Truck, Zap, Landmark, PartyPopper, Globe } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Industries Served | Namrah Trading LLC",
-  description: "Specialized fleet and industrial solutions for construction, logistics, oil & gas, government, and hospitality sectors across Saudi Arabia and the GCC.",
-};
+export const metadata: Metadata = pageMeta(
+  "industries",
+  "Industries Served",
+  "Specialized fleet and industrial solutions for construction, logistics, oil & gas, government, and hospitality sectors across Saudi Arabia and the GCC."
+);
 
 const INDUSTRIES = [
   { name: "Construction", icon: Building, path: "/industries/construction", desc: "Supplying excavators, cranes, and heavy-duty site transport for giga-projects." },
@@ -19,6 +22,7 @@ const INDUSTRIES = [
 export default function IndustriesPage() {
   return (
     <main className="min-h-screen bg-background">
+      <BreadcrumbSchema items={[{"name":"Industries","item":"industries"}]} />
       {/* Hero */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center bg-white/5 border-b border-white/5">
         <div className="max-w-4xl mx-auto">

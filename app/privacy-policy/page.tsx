@@ -1,14 +1,18 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Namrah Trading LLC",
-  description: "Our commitment to data privacy and protection under the laws of the Kingdom of Saudi Arabia.",
-};
+export const metadata: Metadata = pageMeta(
+  "privacy-policy",
+  "Privacy Policy",
+  "Our commitment to data privacy and protection under the laws of the Kingdom of Saudi Arabia."
+);
 
 export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-background">
+      <BreadcrumbSchema items={[{"name":"Privacy Policy","item":"privacy-policy"}]} />
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6">
         <div className="max-w-4xl mx-auto">
           <h1 className="font-display font-extrabold text-4xl md:text-6xl mb-12">Privacy <span className="text-gold">Policy</span></h1>

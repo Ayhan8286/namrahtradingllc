@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { MessageCircle, Globe, Truck } from "lucide-react";
 
 export const ProcessSection = () => {
@@ -42,17 +41,14 @@ export const ProcessSection = () => {
           <div className="hidden md:block absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold/20 to-transparent -translate-y-1/2 z-0" />
           
           {steps.map((step, index) => (
-            <motion.div
+            <div
               key={step.num}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.2 }}
               className="relative z-10 flex flex-col items-center text-center"
             >
-              <div className="w-24 h-24 rounded-full glass-surface flex items-center justify-center mb-8 border border-gold/30 shadow-[0_0_30px_rgba(201,168,76,0.1)] relative group">
-                <div className="absolute inset-0 bg-gold/5 rounded-full scale-0 group-hover:scale-100 transition-transform duration-500" />
-                <step.icon className="text-gold relative z-10" size={32} />
-                <div className="absolute -top-2 -right-2 bg-gold text-background text-[10px] font-black w-8 h-8 rounded-full flex items-center justify-center">
+              <div className="w-20 h-20 rounded-none glass-surface flex items-center justify-center mb-8 border border-gold/30 shadow-[0_0_30px_rgba(201,168,76,0.1)] relative group">
+                <div className="absolute inset-0 bg-gold/5 rounded-none scale-0 group-hover:scale-100 transition-transform duration-500" />
+                <step.icon className="text-gold relative z-10" size={28} />
+                <div className="absolute -top-2 -right-2 bg-gold text-background text-[9px] font-black w-6 h-6 rounded-none flex items-center justify-center">
                   {step.num}
                 </div>
               </div>
@@ -60,7 +56,7 @@ export const ProcessSection = () => {
               <p className="text-foreground/40 text-sm leading-relaxed max-w-[280px]">
                 {step.desc}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

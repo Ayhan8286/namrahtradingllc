@@ -1,19 +1,9 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React from "react";
 import { Bike, Car, Zap, Truck, Construction, ArrowRight, ShieldCheck, Globe, Building2 } from "lucide-react";
 
 export const ServicesSection = ({ onFilterSelect }: { onFilterSelect: (cat: string) => void }) => {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
-
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 50]);
-
   const services = [
     {
       id: "bikes",
@@ -66,44 +56,40 @@ export const ServicesSection = ({ onFilterSelect }: { onFilterSelect: (cat: stri
   ];
 
   return (
-    <section ref={containerRef} id="services" className="py-10 md:py-32 px-6 bg-background relative overflow-hidden">
-      {/* Parallax Blobs */}
-      <motion.div style={{ y: y1 }} className="absolute top-40 -left-20 w-80 h-80 bg-gold/5 blur-[100px] rounded-full pointer-events-none" />
-      <motion.div style={{ y: y2 }} className="absolute bottom-40 -right-20 w-96 h-96 bg-gold/5 blur-[120px] rounded-full pointer-events-none" />
+    <section id="services" className="py-10 md:py-32 px-6 bg-background relative overflow-hidden">
+      {/* Background Blobs */}
+      <div className="absolute top-40 -left-20 w-80 h-80 bg-gold/5 blur-[100px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-40 -right-20 w-96 h-96 bg-gold/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
-          <motion.div
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <p className="font-display font-semibold text-gold tracking-widest text-xs uppercase mb-4">What we source</p>
-            <h2 className="font-display font-extrabold text-3xl md:text-5xl leading-tight tracking-tight md:tracking-tighter">
+          <div>
+            <p className="font-display font-bold text-gold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-4">What we source</p>
+            <h2 className="font-display font-black text-3xl md:text-6xl leading-tight tracking-tight md:tracking-tighter uppercase">
               Global Trading <span className="text-gold-gradient">Sectors</span>
             </h2>
-          </motion.div>
-          <p className="text-foreground/40 max-w-sm text-sm leading-relaxed">
+          </div>
+          <p className="text-foreground/50 max-w-sm text-sm leading-relaxed font-light">
             A focused portfolio built for the Middle Eastern industrial and logistics market.
           </p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {services.map((service, index) => (
-            <motion.div
+          {services.map((service) => (
+            <div
               key={service.id}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group glass-surface glass-glow p-4 md:p-10 rounded-2xl md:rounded-3xl relative overflow-hidden"
+              className="group glass-surface glass-glow p-4 md:p-10 rounded-none relative overflow-hidden"
             >
-              <div className="absolute top-8 right-10 font-display font-black text-7xl text-white/5 select-none transition-colors group-hover:text-gold/10 hidden md:block">
+              <div className="absolute top-8 right-10 font-display font-black text-7xl text-white/3 select-none transition-all duration-500 group-hover:text-gold/8 group-hover:-translate-y-2 hidden md:block">
                 {service.num}
               </div>
-              <service.icon className="text-gold mb-4 md:mb-8 group-hover:scale-110 transition-transform duration-500 w-8 h-8 md:w-10 md:h-10" />
-              <h3 className="font-display font-bold text-lg md:text-2xl mb-2 md:mb-4 group-hover:text-gold transition-colors">
+              <div className="w-10 h-10 md:w-16 md:h-16 rounded-none bg-gold/5 flex items-center justify-center mb-4 md:mb-8 border border-gold/15 group-hover:bg-gold group-hover:text-background transition-all duration-500 text-gold">
+                <service.icon className="w-5 h-5 md:w-8 md:h-8 group-hover:scale-110 transition-transform duration-500" />
+              </div>
+              <h3 className="font-display font-bold text-base md:text-2xl mb-2 md:mb-4 group-hover:text-gold transition-colors">
                 {service.title}
               </h3>
-              <p className="text-foreground/50 text-[10px] md:text-sm leading-relaxed mb-6 md:mb-10 hidden md:block">
+              <p className="text-foreground/60 text-xs md:text-sm font-light leading-relaxed mb-6 md:mb-10 hidden md:block">
                 {service.desc}
               </p>
               <button 
@@ -112,23 +98,20 @@ export const ServicesSection = ({ onFilterSelect }: { onFilterSelect: (cat: stri
               >
                 Browse <ArrowRight size={10} className="md:w-3.5 md:h-3.5 group-hover/link:translate-x-2 transition-transform" />
               </button>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Executive Corporate Services Section */}
         <div className="mt-32 pt-20 border-t border-white/5">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
-            <motion.div
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <p className="font-display font-semibold text-gold tracking-widest text-xs uppercase mb-4">The Namrah Advantage</p>
-              <h2 className="font-display font-extrabold text-3xl md:text-5xl leading-tight tracking-tight md:tracking-tighter">
+            <div>
+              <p className="font-display font-bold text-gold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-4">The Namrah Advantage</p>
+              <h2 className="font-display font-black text-3xl md:text-6xl leading-tight tracking-tight md:tracking-tighter uppercase">
                 Executive <span className="text-gold-gradient">Corporate</span> Services
               </h2>
-            </motion.div>
-            <p className="text-foreground/40 max-w-sm text-sm leading-relaxed">
+            </div>
+            <p className="text-foreground/50 max-w-sm text-sm leading-relaxed font-light">
               Premium fleet management, leasing, and agency solutions for corporate operations in the GCC.
             </p>
           </div>
@@ -150,20 +133,17 @@ export const ServicesSection = ({ onFilterSelect }: { onFilterSelect: (cat: stri
                 title: "Integrated Fleet Management Services",
                 desc: "Through our sister company Gulf Namrah Transport (شركة نمرة الخليجية للنقليات), we provide complete fleet management services including vehicle registration, maintenance scheduling, driver allocation, GPS tracking, insurance, and logistics dispatch — fully compliant with Saudi Ministry of Transport regulations."
               }
-            ].map((serv, i) => (
-              <motion.div
+            ].map((serv) => (
+              <div
                 key={serv.title}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="glass-surface p-4 md:p-10 rounded-2xl md:rounded-3xl group border border-white/5 hover:border-gold/30 transition-all duration-500"
+                className="glass-surface p-4 md:p-10 rounded-none group border border-white/5 hover:border-gold/30 transition-all duration-500"
               >
-                <div className="w-10 h-10 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-gold/10 flex items-center justify-center mb-4 md:mb-8 border border-gold/20 group-hover:bg-gold group-hover:text-background transition-all duration-500 text-gold group-hover:text-background">
+                <div className="w-10 h-10 md:w-16 md:h-16 rounded-none bg-gold/10 flex items-center justify-center mb-4 md:mb-8 border border-gold/20 group-hover:bg-gold group-hover:text-background transition-all duration-500 text-gold group-hover:text-background">
                   <serv.icon size={20} className="md:w-8 md:h-8" />
                 </div>
                 <h3 className="font-display font-bold text-lg md:text-2xl mb-2 md:mb-4 group-hover:text-gold transition-colors">{serv.title}</h3>
                 <p className="text-foreground/50 text-[10px] md:text-sm leading-relaxed hidden md:block">{serv.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

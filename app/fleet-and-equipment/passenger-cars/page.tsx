@@ -1,19 +1,23 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import NextImage from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Car, ShieldCheck, CheckCircle2, MessageCircle } from "lucide-react";
 import { inventoryData } from "@/components/inventory-data";
 
-export const metadata: Metadata = {
-  title: "Passenger Cars & Sedans | Namrah Trading LLC",
-  description: "B2B passenger car procurement and leasing in Saudi Arabia. GCC-spec sedans from Toyota, Mercedes, BMW, and more for corporate executive fleets.",
-};
+export const metadata: Metadata = pageMeta(
+  "fleet-and-equipment/passenger-cars",
+  "Passenger Cars & Sedans",
+  "B2B passenger car procurement and leasing in Saudi Arabia. GCC-spec sedans from Toyota, Mercedes, BMW, and more for corporate executive fleets."
+);
 
 export default function PassengerCarsPage() {
   const cars = inventoryData.filter(item => item.category === "Cars");
 
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Fleet & Equipment","item":"fleet-and-equipment"},{"name":"Passenger Cars & Sedans","item":"fleet-and-equipment/passenger-cars"}]} />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 bg-white/5">
         <div className="max-w-4xl mx-auto">

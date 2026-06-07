@@ -3,6 +3,7 @@
 import React from "react";
 import NextImage from "next/image";
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
+import { NAMRAH_TRADING, GULF_NAMRAH_TRANSPORT } from "@/lib/constants";
 
 export const CredentialsSection = () => {
   return (
@@ -20,7 +21,7 @@ export const CredentialsSection = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           {/* Namrah Trading Co. */}
-          <div className="glass-surface p-8 rounded-3xl border border-white/5 relative">
+          <div className="glass-surface p-8 rounded-none border border-white/5 relative">
             <div className="absolute top-6 right-6 text-gold/20">
               <ShieldCheck size={48} />
             </div>
@@ -30,19 +31,19 @@ export const CredentialsSection = () => {
             <div className="space-y-4 text-sm">
               <div className="flex justify-between border-b border-white/5 pb-2">
                 <span className="text-white/50">Commercial Registration</span>
-                <span className="text-white font-mono">1009119360</span>
+                <span className="text-white font-mono">{NAMRAH_TRADING.crNumber}</span>
               </div>
               <div className="flex justify-between border-b border-white/5 pb-2">
                 <span className="text-white/50">Unified National Number</span>
-                <span className="text-white font-mono">7042155528</span>
+                <span className="text-white font-mono">{NAMRAH_TRADING.unifiedNationalNumber}</span>
               </div>
               <div className="flex justify-between border-b border-white/5 pb-2">
                 <span className="text-white/50">VAT Number</span>
-                <span className="text-white font-mono">312602386700003</span>
+                <span className="text-white font-mono">{NAMRAH_TRADING.vatNumber}</span>
               </div>
               <div className="flex justify-between border-b border-white/5 pb-2">
                 <span className="text-white/50">Registered Capital</span>
-                <span className="text-white font-mono">SAR 30,000,000</span>
+                <span className="text-white font-mono">{NAMRAH_TRADING.registeredCapital}</span>
               </div>
               <div className="flex justify-between pb-2">
                 <span className="text-white/50">License Type</span>
@@ -52,7 +53,7 @@ export const CredentialsSection = () => {
           </div>
 
           {/* Gulf Namrah Transport Co. */}
-          <div className="glass-surface p-8 rounded-3xl border border-white/5 relative">
+          <div className="glass-surface p-8 rounded-none border border-white/5 relative">
             <div className="absolute top-6 right-6 text-gold/20">
               <ShieldCheck size={48} />
             </div>
@@ -62,7 +63,7 @@ export const CredentialsSection = () => {
             <div className="space-y-4 text-sm">
               <div className="flex justify-between border-b border-white/5 pb-2">
                 <span className="text-white/50">Unified National Number</span>
-                <span className="text-white font-mono">7042392998</span>
+                <span className="text-white font-mono">{GULF_NAMRAH_TRANSPORT.unifiedNationalNumber}</span>
               </div>
               <div className="flex justify-between border-b border-white/5 pb-2">
                 <span className="text-white/50">Registration Date</span>
@@ -76,17 +77,17 @@ export const CredentialsSection = () => {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 bg-background/50 p-8 rounded-3xl border border-white/5">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 bg-background/50 p-8 rounded-none border border-white/5">
           <div className="text-center md:text-left flex flex-col items-center md:items-start gap-4">
             <NextImage 
               src="/assets/mc-verification-qr.png" 
-              alt="Ministry of Commerce Verification QR" 
+              alt={`Ministry of Commerce Verification QR for CR ${NAMRAH_TRADING.crNumber}`} 
               width={128}
               height={128}
-              className="rounded-xl bg-white p-2 object-contain"
+              className="rounded-none bg-white p-2 object-contain"
             />
             <p className="text-xs text-white/50 max-w-[200px]">
-              Scan to verify Namrah Trading directly with the Saudi Ministry of Commerce — CR 1009119360
+              Scan to verify Namrah Trading directly with the Saudi Ministry of Commerce — CR {NAMRAH_TRADING.crNumber}
             </p>
           </div>
           
@@ -98,13 +99,14 @@ export const CredentialsSection = () => {
                 "ZATCA",
                 "GOSI",
                 "MHRSD",
-                "Federation of Saudi Chambers",
-                "SPL",
-                "Saudi Business Center"
-              ].map(body => (
-                <div key={body} className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10">
-                  <CheckCircle2 size={14} className="text-gold" />
-                  <span className="text-xs font-medium text-white/80">{body}</span>
+                "MISA",
+                "REGA",
+                "TGA",
+                "Qiwa"
+              ].map((plat) => (
+                <div key={plat} className="flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-white/10 text-xs text-white/70 font-mono">
+                  <CheckCircle2 size={12} className="text-gold" />
+                  {plat}
                 </div>
               ))}
             </div>

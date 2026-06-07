@@ -1,19 +1,23 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import NextImage from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Truck, ShieldCheck, CheckCircle2, MessageCircle } from "lucide-react";
 import { inventoryData } from "@/components/inventory-data";
 
-export const metadata: Metadata = {
-  title: "Pickups & Light Trucks | Namrah Trading LLC",
-  description: "B2B pickup and light truck procurement in Saudi Arabia. Supplying Toyota Hilux, Ford Ranger, and Isuzu D-MAX for construction and logistics fleets.",
-};
+export const metadata: Metadata = pageMeta(
+  "fleet-and-equipment/pickups-and-trucks",
+  "Pickups & Light Trucks",
+  "B2B pickup and light truck procurement in Saudi Arabia. Supplying Toyota Hilux, Ford Ranger, and Isuzu D-MAX for construction and logistics fleets."
+);
 
 export default function PickupsPage() {
   const pickups = inventoryData.filter(item => item.category === "Pickups");
 
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Fleet & Equipment","item":"fleet-and-equipment"},{"name":"Pickups & Trucks","item":"fleet-and-equipment/pickups-and-trucks"}]} />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 bg-white/5">
         <div className="max-w-4xl mx-auto">

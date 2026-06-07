@@ -1,19 +1,23 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import NextImage from "next/image";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Truck, ShieldCheck, CheckCircle2, MessageCircle } from "lucide-react";
 import { inventoryData } from "@/components/inventory-data";
 
-export const metadata: Metadata = {
-  title: "Heavy Trailers & Trucks | Namrah Trading LLC",
-  description: "Long-haul transport and heavy trailer procurement in Saudi Arabia. Supplying Mercedes Actros, Volvo FH, and Scania trucks for GCC-wide logistics.",
-};
+export const metadata: Metadata = pageMeta(
+  "fleet-and-equipment/heavy-trailers",
+  "Heavy Trailers & Trucks",
+  "Long-haul transport and heavy trailer procurement in Saudi Arabia. Supplying Mercedes Actros, Volvo FH, and Scania trucks for GCC-wide logistics."
+);
 
 export default function HeavyTrailersPage() {
   const trailers = inventoryData.filter(item => item.category === "Trailers");
 
   return (
     <main className="min-h-screen bg-background pb-20">
+      <BreadcrumbSchema items={[{"name":"Fleet & Equipment","item":"fleet-and-equipment"},{"name":"Heavy Trailers","item":"fleet-and-equipment/heavy-trailers"}]} />
       {/* Header */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 bg-white/5">
         <div className="max-w-4xl mx-auto">

@@ -1,49 +1,23 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Script from "next/script";
 import NextImage from "next/image";
 import { Zap, ShieldCheck, CheckCircle2, MessageCircle, ArrowRight, Construction } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Oil & Gas Fleet Solutions | Saudi Arabia | Namrah Trading",
-  description: "Specialized rugged fleet and heavy machinery for Saudi Arabian oil, gas, and industrial zones. Aramco-compliant specs, remote site support, and specialized equipment sourcing.",
-  alternates: {
-    canonical: "https://namrahtradingllc.com/industries/oil-gas-and-industrial/",
-  },
-};
+export const metadata: Metadata = pageMeta(
+  "industries/oil-gas-and-industrial",
+  "Oil & Gas Fleet Solutions | Saudi Arabia",
+  "Specialized rugged fleet and heavy machinery for Saudi Arabian oil, gas, and industrial zones. Aramco-compliant specs, remote site support, and specialized equipment sourcing."
+);
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://namrahtradingllc.com"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Industries",
-      "item": "https://namrahtradingllc.com/industries"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Oil, Gas & Industrial",
-      "item": "https://namrahtradingllc.com/industries/oil-gas-and-industrial"
-    }
-  ]
-};
+
 
 export default function OilGasIndustryPage() {
   return (
     <main className="min-h-screen bg-background pb-20">
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <BreadcrumbSchema items={[{"name":"Industries","item":"industries"},{"name":"Oil, Gas & Industrial","item":"industries/oil-gas-and-industrial"}]} />
+      
 
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center border-b border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gold/5 blur-[120px] -z-10 rounded-full translate-y-[-50%]" />

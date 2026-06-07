@@ -1,11 +1,14 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { TrendingUp, Building2, Globe, Users, Briefcase, Landmark } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Investment Services | Namrah Trading LLC",
-  description: "MISA-licensed foreign investment advisory and REGA-licensed commercial real estate services in Saudi Arabia. We help foreign entities navigate the Kingdom's economy.",
-};
+export const metadata: Metadata = pageMeta(
+  "investment-services",
+  "Investment Services",
+  "MISA-licensed foreign investment advisory and REGA-licensed commercial real estate services in Saudi Arabia. We help foreign entities navigate the Kingdom's economy."
+);
 
 const SERVICES = [
   { name: "Foreign Investor Services", icon: Globe, path: "/investment-services/foreign-investor-services", desc: "MISA-authorized advisory for market entry and entity establishment." },
@@ -19,6 +22,7 @@ const SERVICES = [
 export default function InvestmentPage() {
   return (
     <main className="min-h-screen bg-background">
+      <BreadcrumbSchema items={[{"name":"Investment Services","item":"investment-services"}]} />
       {/* Hero */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center bg-white/5 border-b border-white/5">
         <div className="max-w-4xl mx-auto">

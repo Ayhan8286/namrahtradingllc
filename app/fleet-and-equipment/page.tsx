@@ -1,34 +1,17 @@
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import React from "react";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Script from "next/script";
 import { Car, Truck, Construction, ShieldCheck, Clock, Zap } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Industrial Fleet & Equipment Solutions | Saudi Arabia | Namrah Trading",
-  description: "Comprehensive fleet leasing, rental, and trading for cars, SUVs, pickups, trucks, and heavy machinery in Saudi Arabia. 700+ units, fully maintained, Riyadh headquarters.",
-  alternates: {
-    canonical: "https://namrahtradingllc.com/fleet-and-equipment/",
-  },
-};
+export const metadata: Metadata = pageMeta(
+  "fleet-and-equipment",
+  "Industrial Fleet & Equipment Solutions | Saudi Arabia",
+  "Comprehensive fleet leasing, rental, and trading for cars, SUVs, pickups, trucks, and heavy machinery in Saudi Arabia. 700+ units, fully maintained, Riyadh headquarters."
+);
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://namrahtradingllc.com"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Fleet & Equipment",
-      "item": "https://namrahtradingllc.com/fleet-and-equipment"
-    }
-  ]
-};
+
 
 const CATEGORIES = [
   { name: "Passenger Cars", icon: Car, path: "/fleet-and-equipment/passenger-cars", desc: "GCC-spec sedans and hatchbacks for corporate and executive fleets." },
@@ -42,11 +25,8 @@ const CATEGORIES = [
 export default function FleetPage() {
   return (
     <main className="min-h-screen bg-background">
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <BreadcrumbSchema items={[{"name":"Fleet & Equipment","item":"fleet-and-equipment"}]} />
+      
 
       {/* Hero */}
       <section className="pt-20 md:pt-32 pb-16 md:pb-24 px-6 text-center bg-white/5 border-b border-white/5">

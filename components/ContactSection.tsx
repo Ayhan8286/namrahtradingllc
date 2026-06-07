@@ -24,7 +24,7 @@ export const ContactSection = () => {
 
   return (
     <section id="contact" className="py-12 md:py-32 px-6 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto glass-surface rounded-[40px] overflow-hidden grid grid-cols-1 lg:grid-cols-5 shadow-2xl">
+      <div className="max-w-7xl mx-auto glass-surface rounded-none overflow-hidden grid grid-cols-1 lg:grid-cols-5 shadow-2xl">
         <div className="lg:col-span-2 bg-gold p-8 md:p-16 flex flex-col justify-between text-background">
           <div>
             <h2 className="font-display font-extrabold text-3xl md:text-4xl mb-6">Start Your Sourcing Journey</h2>
@@ -46,7 +46,7 @@ export const ContactSection = () => {
             </div>
           </div>
           <div className="mt-12 flex items-center gap-6">
-            <div className="w-12 h-12 rounded-full border border-background/20 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-none border border-background/20 flex items-center justify-center">
               <MessageCircle size={20} />
             </div>
             <a 
@@ -68,7 +68,7 @@ export const ContactSection = () => {
                   type="text" 
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 focus:border-gold outline-none transition-all" 
+                  className="w-full bg-white/5 border border-white/10 rounded-none px-4 py-4 focus:border-gold outline-none transition-all" 
                   placeholder="Mohammed Al-Rashid" 
                   required
                 />
@@ -79,7 +79,7 @@ export const ContactSection = () => {
                   type="text" 
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 focus:border-gold outline-none transition-all" 
+                  className="w-full bg-white/5 border border-white/10 rounded-none px-4 py-4 focus:border-gold outline-none transition-all" 
                   placeholder="Global Logistics LLC" 
                   required
                 />
@@ -90,7 +90,7 @@ export const ContactSection = () => {
                   type="email" 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 focus:border-gold outline-none transition-all" 
+                  className="w-full bg-white/5 border border-white/10 rounded-none px-4 py-4 focus:border-gold outline-none transition-all" 
                   placeholder="mohammed@company.com" 
                   required
                 />
@@ -101,7 +101,7 @@ export const ContactSection = () => {
                   type="tel" 
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 focus:border-gold outline-none transition-all" 
+                  className="w-full bg-white/5 border border-white/10 rounded-none px-4 py-4 focus:border-gold outline-none transition-all" 
                   placeholder="+966 50 000 0000" 
                   required
                 />
@@ -113,7 +113,7 @@ export const ContactSection = () => {
               <select 
                 value={serviceInterest}
                 onChange={(e) => setServiceInterest(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 focus:border-gold outline-none transition-all appearance-none text-white/60"
+                className="w-full bg-white/5 border border-white/10 rounded-none px-4 py-4 focus:border-gold outline-none transition-all appearance-none text-white/60"
                 required
               >
                 <option value="" disabled className="bg-background">Select a service...</option>
@@ -131,14 +131,14 @@ export const ContactSection = () => {
               <textarea 
                 value={inquiryValue}
                 onChange={(e) => setInquiryValue(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 focus:border-gold outline-none transition-all h-32 resize-none" 
+                className="w-full bg-white/5 border border-white/10 rounded-none px-4 py-4 focus:border-gold outline-none transition-all h-32 resize-none" 
                 placeholder="Fleet quantities, brand preferences, or custom industrial specs..." 
                 required
               />
             </div>
             <button 
               type="submit"
-              className="w-full bg-gold text-background py-5 rounded-xl font-display font-extrabold text-lg uppercase tracking-widest hover:bg-gold-light transition-all shadow-[0_20px_40px_rgba(201,168,76,0.15)] cursor-pointer"
+              className="w-full btn-premium-solid py-5 font-display font-extrabold text-sm uppercase tracking-widest cursor-pointer"
             >
               Initiate Sourcing
             </button>
