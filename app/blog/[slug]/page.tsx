@@ -135,6 +135,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               .replace(/\*\*/g, '')      
               .replace(/\[\s\]/g, '•'); 
 
+            // Parse markdown links [text](url) to HTML links
+            const htmlContent = cleanText.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-gold hover:underline font-semibold">$1</a>');
+
             // Intelligent header detection
             const isHeader = (trimmed.length < 100 && !trimmed.endsWith('.') && !trimmed.endsWith(':')) || 
                            /^\d+\./.test(trimmed) || 
@@ -142,18 +145,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             if (isHeader) {
               return (
-                <h2 key={idx} className="text-white font-display font-black text-xl md:text-2xl mt-12 mb-6 uppercase tracking-tight">
-                  {cleanText}
-                </h2>
+                <h2 key={idx} className="text-white font-display font-black text-xl md:text-2xl mt-12 mb-6 uppercase tracking-tight" dangerouslySetInnerHTML={{ __html: htmlContent }} />
               );
             }
 
             const isListItem = trimmed.startsWith('-') || trimmed.startsWith('•') || trimmed.includes(': ');
 
             return (
-              <p key={idx} className={`text-foreground/70 text-lg leading-relaxed mb-6 ${isListItem ? 'pl-6 border-l-2 border-gold/30' : ''}`}>
-                {cleanText}
-              </p>
+              <p 
+                key={idx} 
+                className={`text-foreground/70 text-lg leading-relaxed mb-6 ${isListItem ? 'pl-6 border-l-2 border-gold/30' : ''}`}
+                dangerouslySetInnerHTML={{ __html: htmlContent }}
+              />
             );
           })}
         </div>
